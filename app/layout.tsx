@@ -16,6 +16,7 @@ import { Shell } from "./_assemblies/shell";
 import { currentSubject } from "@/lib/session";
 import { headers } from "next/headers";
 import { pageGraphJSON } from "./_system/ld";
+import { VercelAnalytics } from "./_system/vercel-analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -76,6 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             Specimens renders a dialog only when ?specimen= names one —
             zero footprint otherwise. */}
         <Specimens />
+        <VercelAnalytics />
       </body>
     </html>
   );

@@ -786,8 +786,8 @@ const PRIVACY: StandingDocument = {
   path: "/legal/privacy",
   title: "Privacy Notice",
   purpose: "What is collected about you, why it is collected, who sees it, and how long it is kept.",
-  version: "2.0",
-  effective: "2026-07-31",
+  version: "2.1",
+  effective: "2026-12-07",
   parts: [
     {
       ref: "A", title: "What is collected",
@@ -804,7 +804,9 @@ const PRIVACY: StandingDocument = {
                  "Documents you have acknowledged, and the version you acknowledged."] },
         { n: "A.3", h: "Technical",
           p: ["Sign-in times and the network address they came from, retained for security. There " +
-              "is no advertising identifier and no third-party analytics on this platform."] },
+              "is no advertising identifier and no advertising tracker on this platform. Page views " +
+              "and loading speed are measured without cookies by Vercel Inc., which hosts the " +
+              "platform. The Cookie Notice says what is recorded."] },
       ],
     },
     {
@@ -869,8 +871,8 @@ const COOKIES: StandingDocument = {
   path: "/legal/cookies",
   title: "Cookie Notice",
   purpose: "What is stored on your device, and why there is no consent banner.",
-  version: "2.1",
-  effective: "2026-10-15",
+  version: "2.2",
+  effective: "2026-12-07",
   parts: [
     {
       ref: "A", title: "What is stored",
@@ -883,13 +885,16 @@ const COOKIES: StandingDocument = {
         /* 2.1, 15 Oct 2026: wording approved by the founder (GC-17-AN-001), for
            PostHog as forwarded by lib/posthog.ts. */
         { n: "A.2", h: "Nothing that follows you",
-          p: ["There is no analytics cookie, no advertising cookie, no third-party tag, and no " +
+          p: ["There is no analytics cookie, no advertising cookie, no advertising tag, and no " +
               "pixel. To learn which pages are read and where a visit stops, this platform " +
               "records the pages a browser tab opens and the actions pressed in it, under a " +
               "random number that is deleted when the tab closes. It is never joined to your " +
               "name, email or address, and none of those is sent. These records are processed " +
-              "for us by PostHog, Inc. Nothing is recorded where your browser sends Do Not Track " +
-              "or Global Privacy Control."],
+              "for us by PostHog, Inc. Vercel Inc., which hosts this platform, also measures page " +
+              "views and loading speed without cookies, using its own script served from this " +
+              "site. The page address is sent to it without its query or fragment, and it also " +
+              "records the referring page, your country, your device and your browser. Nothing is " +
+              "recorded by either where your browser sends Do Not Track or Global Privacy Control."],
           assertion: true },
       ],
     },
