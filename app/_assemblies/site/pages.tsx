@@ -115,7 +115,8 @@ export function SiteHome() {
       ? `<section class="hm-sec hm-pack"><span class="eb">The offering pack</span><h2 class="h2">${esc(pack.name)}, <span>in one document.</span></h2>` +
         '<p class="para">Drawings, LLP structure, order of payment and risks. Investor Relations sends it after a short conversation.</p>' +
         `<div><a class="btn lead" href="/collection/${pack.vehicle.slug}/enquire?about=pack">Request the pack ${NE}</a><button type="button" class="hm-play" data-iris>Ask IRIS a question</button></div></section>`
-      : "") +
+      /* With no estate open there is no pack, but the home page floats no IRIS: keep its link. */
+      : '<section class="hm-sec hm-pack"><div><button type="button" class="hm-play" data-iris>Ask IRIS a question</button></div></section>') +
     '<section class="who"><div><span class="eb">Who we are</span><p class="q"><b>You own.</b> We steward.<br>You decide.</p></div>' + // vocab-lint-ignore — ratified brand line, L1-02 §514
     '<div><p class="para">Getaway Collective is a brand of NAVINA Structures Pvt Ltd, which forms each estate&rsquo;s LLP and governs it for its partners. It holds no equity in any estate.</p><a class="btn dark" href="/about">About us</a></div></section>';
   return <Mount html={html} />;
