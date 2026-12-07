@@ -637,19 +637,22 @@ export function SiteBehaviour() {
          plays it on the reader's own choice, rather than leaving a still that
          reads as no film at all. */
       const btn = v.closest(".hero")?.querySelector<HTMLButtonElement>(".hero-play");
-      const offer = () => { if (btn && v.paused) btn.hidden = false; };
+      const offer = () => { if (btn && v.paused) { btn.textContent = "Play the film"; btn.hidden = false; } };
+      let stopped = false;
       if (btn) on(btn, "click", () => {
+        if (!v.paused) { stopped = true; v.pause(); offer(); return; }
+        stopped = false;
         if (!v.src) v.src = (window.innerWidth * (window.devicePixelRatio || 1) > 1600 ? v.dataset.filmWide : v.dataset.film) || "";
-        btn.hidden = true; v.play().catch(() => { btn.hidden = false; });
+        v.play().catch(offer);
       });
-      v.addEventListener("playing", () => { if (btn) btn.hidden = true; });
+      v.addEventListener("playing", () => { if (btn) { btn.textContent = "Pause the film"; btn.hidden = false; } });
       if (still || save) { offer(); return; }
       /* data-film, not data-src: data-src marks a figure with a source, and the
          hero once opened a "Source" card when tapped (15 Oct 2026). */
       v.src = (window.innerWidth * (window.devicePixelRatio || 1) > 1600 ? v.dataset.filmWide : v.dataset.film) || "";
       v.addEventListener("playing", () => track("hero_film", { state: "playing" }), { once: true });
       /* a phone that refused to start it on load gets one more try at the first touch or scroll */
-      const retry = () => { if (v.paused) v.play().catch(() => undefined); };
+      const retry = () => { if (v.paused && !stopped) v.play().catch(() => undefined); };
       v.play().catch(() => { offer(); window.addEventListener("scroll", retry, { once: true, passive: true }); });
     });
 

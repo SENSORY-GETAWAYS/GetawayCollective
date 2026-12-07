@@ -36,6 +36,7 @@
  */
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { IRIS_GREETING, IRIS_BOUNDARY, IRIS_STARTERS } from "@/content/iris";
 
@@ -56,6 +57,17 @@ interface Said {
 
 export function IrisPanel({ vehicleSlug }: { vehicleSlug?: string }) {
   const [open, setOpen] = useState(false);
+  /* the control that opened the panel, given the keyboard back when it closes */
+  const opener = useRef<HTMLElement | null>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    const ask = (e: MouseEvent) => {
+      const from = (e.target as Element).closest?.<HTMLElement>("[data-iris]");
+      if (from) { opener.current = from; setOpen(true); }
+    };
+    document.addEventListener("click", ask);
+    return () => document.removeEventListener("click", ask);
+  }, []);
   const [said, setSaid] = useState<Said[]>([]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
@@ -136,6 +148,8 @@ export function IrisPanel({ vehicleSlug }: { vehicleSlug?: string }) {
   }
 
   if (!open) {
+    /* The home page floats nothing: a [data-iris] control opens the panel there (GC-00-WO-001). */
+    if (pathname === "/") return null;
     return (
       <button
         className="btn iris-open"
@@ -158,7 +172,7 @@ export function IrisPanel({ vehicleSlug }: { vehicleSlug?: string }) {
           <span className="t-micro label">IRIS</span>
           <p className="t-body-s dim">Questions, answered from what we publish.</p>
         </div>
-        <button className="btn" onClick={() => setOpen(false)} aria-label="Close IRIS">
+        <button className="btn" onClick={() => { setOpen(false); opener.current?.focus(); }} aria-label="Close IRIS">
           Close
         </button>
       </div>

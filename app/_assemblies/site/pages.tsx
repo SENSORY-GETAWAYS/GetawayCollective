@@ -16,7 +16,7 @@
 import { notFound } from "next/navigation";
 import { ESTATES, FAQX } from "@/content/site/estates";
 import { PAGES } from "@/content/site/pages";
-import { COLLECTION, FAQ, HOME_JOURNAL, HOME_STACK, MANIFESTO, NEXT_ESTATES, TRIO, type CollectionEstate } from "@/content/site/home";
+import { COLLECTION, FAQ, HOME_JOURNAL, HOME_STACK, NEXT_ESTATES, TRIO, type CollectionEstate } from "@/content/site/home";
 import { JOURNAL, KIND_LABEL } from "@/content/journal";
 import { DOCUMENTS } from "@/content/legal";
 import { VEHICLES, vehicleBySlug } from "@/constants/vehicles";
@@ -57,27 +57,26 @@ export function siteTitle(slug: string): string | undefined {
   return p ? `${p.title.replace(/<[^>]+>/g, "").replace(/\.$/, "")} · Getaway Collective` : undefined;
 }
 
-/** The hero counts the collection rather than stating a number that goes stale. */
-const COUNT: Readonly<Record<number, string>> = { 4: "FOUR", 5: "FIVE", 6: "SIX", 7: "SEVEN", 8: "EIGHT", 9: "NINE", 10: "TEN" };
+/** Counts are said in words, from the register, so none goes stale. */
+const COUNT: Readonly<Record<number, string>> = { 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten" };
 
 // ── home ──
 /**
- * THE HOME PAGE, IN ORDER — 28 Sep 2026
+ * THE HOME PAGE AS A MONOGRAPH — GC-00-WO-001, 7 Dec 2026
  *
- * One rhythm, top to bottom: who we are, what owning means, four estates
- * up close, all seven in frames, the three still to come, how the estates
- * are built and run, then the Journal and the offering pack. The hero now
- * says what is being offered in one line and gives one action, with a
- * quieter second for someone who wants the mechanics first.
+ * Dark, quiet, mostly picture. In order: one line over the film, four
+ * estates, the estates to come, the three chassis, who runs them, the
+ * Journal and the offering pack, and one band of paper saying who we are.
+ * The mechanics of owning are on /how-it-works, the figures on each
+ * estate's own pages, the company on /about; the risk line is the footer's.
  *
- * The four featured estates no longer pin to the screen one over another:
- * a pinned sequence holds the reader in place until it has played.
+ * No words sit on a picture: each caption is on the ground below it
+ * (founder, 21 Sep 2026: no gradient, little text on the picture).
  */
 export function SiteHome() {
   const pack = openReading();
-  const journal = HOME_JOURNAL.map((j) => ({ ...j, e: JOURNAL.find((x) => x.slug === j.slug) })).filter((j) => j.e);
-  const N = COUNT[COLLECTION.length] ?? String(COLLECTION.length);
-  const Nw = N.charAt(0) + N.slice(1).toLowerCase();
+  const journal = HOME_JOURNAL.slice(0, 2).map((j) => JOURNAL.find((x) => x.slug === j.slug)).filter((j) => !!j);
+  const n = COUNT[COLLECTION.length] ?? String(COLLECTION.length);
   /* Where an estate stands: availability and delivery, the register's where
      it is a vehicle. The featured estate that is not a vehicle is in
      delivery by the canon (_CANON/facts/properties.yaml, in_delivery). */
@@ -87,105 +86,38 @@ export function SiteHome() {
     const R = read(v);
     return `${R.availability} · ${R.delivery}`;
   };
-  /* An estate's own picture, where it has one (content/site/media.ts); its drawn film otherwise. */
-  const imgOf = (href: string) => COLLECTION.find((c) => c.href === href)?.img;
-  /* Wave 1: the promoters' money in each estate, from its register; private estates omitted. */
-  const stakes = VEHICLES.filter((v) => v.lifecycle !== "forming" && v.offering.promoter > 0n && !ownershipPrivate(v.slug)).map((v) =>
-    `${esc(publicName(v))}: ${rupees(v.offering.promoter)} of ${rupees(v.offering.totalEquity)} of equity${v.offering.promoterIs ? ", as the land they bring" : ""}`).join("; ");
   const html =
-    // ── who we are, and what is offered ──
-    /* 15 Oct 2026 (audit, section 5): the first thing a visitor reads is what
-       is offered, not the name, which the bar already carries. */
-    /* 15 Oct 2026: the hero is a drawn film of one day on the coast, dusk to
-       dusk, rendered to video (GC-14-FM-002). The poster is its first frame;
-       behaviour.tsx loads and plays it only where motion is welcome and data
-       is not being saved, so a still, a slow line or no script all see the
-       poster. Drawn, not photographed, and tagged so. */
-    '<section class="hero"><video class="film-vid" muted loop playsinline preload="none" poster="/images/site/hero/coast-day-poster.webp" ' +
+    /* The hero film is drawn, not photographed, and says so under it. */
+    '<section class="hm-hero hero"><video class="film-vid" muted loop playsinline preload="none" poster="/images/site/hero/coast-day-poster.webp" ' +
     'data-film="/images/site/hero/coast-day-1280.mp4" data-film-wide="/images/site/hero/coast-day-1920.mp4" ' +
     'aria-label="Drawn film: one day on the coast, the sun crossing laterite cliffs above the Arabian Sea, and the lights of an unbuilt building at night"></video>' +
-    '<span class="plate-tag hero-tag">Illustration · unbuilt</span>' +
-    '<h1 class="hp">Own a share of <span>a retreat in India.</span></h1>' +
-    '<div class="hero-foot"><span></span>' +
-    '<div class="hero-own"><p>Getaway Collective brings partners together to own individual retreats in India.</p><p>Each retreat is held in its own LLP (a limited liability partnership), and you are invited to join it as a partner. A hospitality operator runs the place. The partners own all of it.</p>' +
-    `<div class="hero-act"><a class="btn lead" href="/collection">Explore the collection ${NE}</a><a class="hero-link" href="/how-it-works">How ownership works</a><button type="button" class="hero-link hero-play" hidden>Play the film</button></div>` +
-    '</div></div></section>' +
-    /* The manifesto is read, not revealed a word at a time. */
-    `<section class="mani mani-still"><p>${MANIFESTO}</p></section>` +
-    /* The estate open now, told in a sentence or two, with where to read the rest. */
-    /* Copy review R1, 20 Oct 2026: studios are where guests sleep and units are
-       shares of ownership, so the line counts each once, from the register. */
-    (pack ? (() => {
-      const o = pack.vehicle.offering;
-      const total = o.unitPrice > 0n ? Number(o.totalEquity / o.unitPrice) : o.units;
-      const pct = total ? Math.round(10000 / total) / 100 : 0;
-      const founders = o.promoterIs ? total - o.units : 0;
-      const nowLine = COLLECTION.find((c) => c.href === `/collection/${pack.vehicle.slug}`)?.now;
-      return `<section class="now gr-tide"><div><span class="eb">Open now</span><h2 class="h2">${esc(pack.name)}</h2>` +
-        `<p class="para">${esc(pack.name)} is open now${nowLine ? `: ${esc(nowLine)}` : ""}. Its LLP, ${esc(pack.vehicle.registeredName)}, is divided into ${total} units of ${pct}% each.` +
-        `${founders > 0 ? ` The founders hold ${founders}, for the land they bring.` : ""} ${o.available} units are offered to new partners, at ${rupees(o.unitPrice)} each.` +
-        `${pack.vehicle.llpin ? "" : " The LLP will be formed once all investment commitments are received."}</p>` +
-        `<p class="now-act"><a class="btn lead" href="/collection/${pack.vehicle.slug}">Read about ${esc(pack.name)} ${NE}</a></p></div></section>`;
-    })() : "") +
-    // ── what owning means ──
-    /* 15 Oct 2026: the estates' own pictures, where there were three drawn films. */
-    `<section class="ref"><div>${plate("solace/mist", { sizes: "(max-width: 700px) 100vw, 34vw", tag: "none" })}</div><div>${plate("creek/water", { sizes: "(max-width: 700px) 100vw, 34vw", tag: "none" })}</div><div>${plate("cff/fire", { sizes: "(max-width: 700px) 100vw, 34vw", tag: "none" })}</div>` +
-    '<div class="mid"><div><span class="eb">What you own</span><b>ONE ESTATE, ONE LLP</b><p class="para para-s">Units in the partnership that owns the land and the buildings. Partners decide together, each vote weighted by what they hold. One operating partner runs every estate.</p><a class="btn" href="/how-it-works">How ownership works</a></div></div></section>' +
-    /* Copy review R1: the structure the whole site rests on, stated once. */
-    /* Card #9 (GC-18, founder, 6 Nov 2026): four numbered steps in place of the long block. */
-    '<section class="spv gr-sage"><div class="center gut"><span class="eb">The structure</span><h2 class="h2">How one estate <span>is held</span></h2>' +
-    '<ol class="spv-steps"><li>Partners buy units in the estate&rsquo;s LLP. The promoters hold units too, on the same terms.</li><li>The LLP owns the land and the buildings, in its own name.</li><li>NAVINA Structures Pvt Ltd forms the LLP, keeps its register and reports to partners.</li><li>Sensory Getaways runs the estate under contract to the LLP.</li></ol>' +
-    '<p class="spv-act"><a class="btn" href="/how-it-works">See how ownership works</a></p></div></section>' +
-    /* Wave 1, GC-19-CT-001 R4 (founder, 23 Oct 2026): who it suits and who is
-       behind it, in the investor's words. Figures from the register; Solace's
-       remain private (6 Oct ruling). */
-    '<section class="fit gr-pine"><div class="fit-h"><span class="eb">Who it suits</span><h2 class="h2">Ownership for people who want <span>to hold something real.</span></h2></div><dl class="fit-grid">' +
-    '<div><dt>Capital you can set aside</dt><dd>Each estate sets its own lock-in. At Seaside Confluence it is 36 months from financial close. After it, you offer your units to fellow partners first.</dd></div>' +
-    '<div><dt>One place, not a portfolio</dt><dd>You own a share of one estate you can visit, with its own accounts.</dd></div>' +
-    '<div><dt>A say in it</dt><dd>Partners decide together, each vote weighted by what they hold.</dd></div>' +
-    '<div><dt>Nights of your own</dt><dd>One night a year for each 1% you hold, from handover.</dd></div>' +
-    '</dl><p class="para para-s">Investing from outside India, or for a family office? <a class="tx-u" href="/answers">The answers</a> cover who can invest and how much one partner may hold.</p></section>' +
-    '<section class="parties gr-haze"><div class="fit-h"><span class="eb">Who is behind it</span><h2 class="h2">Three parties, <span>each with one job.</span></h2></div><dl>' +
-    '<div><dt>NAVINA Structures Pvt Ltd</dt><dd>Forms each estate&rsquo;s LLP and governs it, as Getaway Collective, its brand. It holds your deposit as a fiduciary until you are admitted, keeps the register, runs the votes and reports to partners. It holds no equity, and is paid from one disclosed stage of revenue.</dd></div>' +
-    `<div><dt>The promoters</dt><dd>Nikhil Deshpande and Shirisha Avanchi, NAVINA&rsquo;s directors and shareholders, invest alongside you in their own names: the same units, on the same terms, paid at the same stage, so their money rises and falls with yours.${stakes ? ` ${stakes}.` : ""}</dd></div>` +
-    '<div><dt>Sensory Getaways</dt><dd>Runs each estate: the guests, the staff and the upkeep. It is measured on agreed service levels and answers to the partners&rsquo; vote.</dd></div>' +
-    '</dl></section>' +
-    /* Card #12 (GC-18): what to check before joining. The card links each item to the estate's Terms and
-       economics page; there is no single page for that, so the heading links to the collection. */
-    '<section class="fit chk gr-tide"><div class="fit-h"><span class="eb">Before you decide</span><h2 class="h2"><a class="chk-h" href="/collection">What to check <span>before you join an estate</span></a></h2></div>' +
-    '<ol class="chk-list"><li>Land and approvals</li><li>Control: who decides, and by what share</li><li>Costs and payouts: who is paid before the partners</li><li>Nights: when they start and how they are shared</li><li>Transfer: the lock-in and how units move</li><li>If the project changes: delay, cost, loan or funding</li></ol>' +
-    '<p class="para para-s">Each estate&rsquo;s own page sets these out. <a class="tx-u" href="/collection">Choose an estate to read them</a>.</p></section>' +
-    // ── four estates, up close ──
-    '<div class="explore-h"><span class="eb">The collection</span><h2 class="h2">Seven estates, <span>and where each one stands.</span></h2></div>' +
-    '<div class="stackfilm">' + HOME_STACK.map((s) =>
-      `<section class="sf${imgOf(s.href) ? " sf-img" : ""}">${imgOf(s.href) ? plate(imgOf(s.href)!, { tag: "tl" }) : film(s.pal, s.hour, { rain: s.rain })}<div class="ov"><div><h3>${s.name}</h3><p>${s.line}</p>${s.chip ? `<p class="sf-d">${s.chip}</p>` : ""}<span class="chip">${esc(state(s.vehicleKey, s.href))}</span></div></div>` +
-      `<a class="btn go" href="${s.href}">${s.cta} ${NE}</a></section>`).join("") + "</div>" +
-    /* 15 Oct 2026 (audit, section 5): the frames repeated the list above; one way to browse. */
-    `<p class="explore-all"><a class="tx-u" href="/collection">All ${Nw.toLowerCase()} estates, side by side</a></p>` +
-    // ── still to come ──
-    '<section class="next"><div class="center gut"><h2 class="h2">Next <span>estates</span></h2><p class="para mute">Named, surveyed, not yet open. Each will arrive with its own offering letter.</p></div><div class="rail">' +
-    NEXT_ESTATES.map((n) => `${n.href ? `<a class="nc" href="${n.href}">` : '<article class="nc">'}<div class="im">${film(n.pal, n.hour)}</div><h4>${n.name}</h4><p>${n.line}</p>${n.href ? "</a>" : "</article>"}`).join("") + "</div></section>" +
-    // ── how they are built, and who runs them ──
-    '<section class="makers"><div class="trio">' +
+    '<div class="hm-cap"><span>Illustration · unbuilt</span><button type="button" class="hm-play hero-play" hidden>Play the film</button></div>' +
+    '<div class="hm-lede"><h1>Quiet is the thing <span>worth owning.</span></h1>' +
+    '<div><p>A few small retreats in India, each held, or to be held, in its own LLP, owned by its partners.</p>' +
+    `<a class="btn lead" href="/collection">Explore the collection ${NE}</a></div></div></section>` +
+    '<div class="hm-stack">' + HOME_STACK.map((s) => {
+      const c = COLLECTION.find((x) => x.href === s.href);
+      return `<a class="hm-est" href="${s.href}"><div class="hm-pic">${c?.img ? plate(c.img, { tag: "none" }) : film(s.pal, s.hour, { rain: s.rain })}</div>` +
+        `<div class="hm-meta"><h2>${s.name}</h2><p>${c?.line ?? ""}</p><p class="hm-st">${esc(state(s.vehicleKey, s.href))}</p><span class="hm-tag">Illustration · unbuilt</span></div></a>`;
+    }).join("") + "</div>" +
+    `<p class="hm-all"><a class="tx-u" href="/collection">All ${n} estates, side by side</a></p>` +
+    '<section class="hm-sec"><span class="eb">Next estates</span><h2 class="h2">Named and surveyed, <span>not yet open.</span></h2><div class="hm-rows">' +
+    NEXT_ESTATES.map((x) => `<a href="${x.href}"><h3>${x.name}</h3><p>${x.line.replace(/^Located (in|at) (the )?/, "").replace(" | ", " · ")}</p></a>`).join("") + "</div></section>" +
+    '<section class="hm-sec"><span class="eb">Built as a system</span><h2 class="h2">Three chassis. <span>Every estate.</span></h2><div class="trio">' +
     TRIO.map((t) => `<figure><svg viewBox="0 0 200 200" aria-hidden="true">${inkify(t.svg)}</svg><figcaption><b>${t.name}</b><span>${t.sub}</span></figcaption></figure>`).join("") +
-    '</div><div><span class="eb">Built as a system</span><h2 class="h2">Three chassis. <span>Every estate.</span></h2></div>' +
-    '<div><p class="para">Each estate is assembled from the same three architectural systems: one on the ground, one lifted to the horizon, one opened into volume. The land changes; the standard does not. That is how a small place can be built as carefully the tenth time as the first.</p>' +
-    '<a class="btn gray" href="/collection/slowspace-solace#concept">See them at Solace</a></div></section>' +
-    `<section class="fullbleed">${plate("creek/night")}<div class="cap"><span class="eb">Run by our operating partner</span>` +
-    '<h2 class="h2">You own it. <span>Nobody asks you to run it.</span></h2><p class="para">Sensory Getaways operates every estate under a Commercial Services Agreement, measured on service levels and paid from the first stage of the waterfall. Partners decide; the operator delivers.</p>' +
-    '<a class="btn" href="/operating-partner">The operating partner</a></div></section>' +
-    // ── the Journal, and the pack ──
-    '<section class="news"><div class="center gut"><h2 class="h2">From the <span>Journal</span></h2></div><div class="rail">' +
-    journal.map((j) => `<article class="nw"><h4>${j.e!.title}</h4><div class="im">${film(j.pal, j.hour, { bp: j.bp })}</div><div class="ft"><span class="eb">${KIND_LABEL[j.e!.kind]} · ${j.e!.minutes} min</span><a class="btn gray" href="/journal/${j.slug}">Read</a></div></article>`).join("") +
-    "</div></section>" +
+    '</div><p class="para">One on the ground, one lifted to the horizon, one opened into volume.</p></section>' +
+    `<section class="hm-run"><div class="hm-pic">${plate("creek/night", { tag: "none" })}</div><div class="hm-meta"><span class="hm-tag">Illustration · unbuilt</span>` +
+    '<h2 class="h2">You own it. <span>Nobody asks you to run it.</span></h2><p class="para">Sensory Getaways is the operating partner.</p>' +
+    '<a class="tx-u" href="/how-it-works">How ownership works</a></div></section>' +
+    '<section class="hm-sec"><span class="eb">From the Journal</span><div class="hm-rows">' +
+    journal.map((j) => `<a href="/journal/${j!.slug}"><h3>${j!.title}</h3><p>${KIND_LABEL[j!.kind]} · ${j!.minutes} min</p></a>`).join("") + "</div></section>" +
     (pack
-      ? `<section class="pack"><div class="col">${imgOf(`/collection/${pack.vehicle.slug}`) ? plate(imgOf(`/collection/${pack.vehicle.slug}`)!, { sizes: "(max-width: 900px) 100vw, 52vw" }) : film("creek", 12, { bp: true })}</div><div class="tx"><span class="eb">The offering pack</span>` +
-        `<h2 class="h2 h2-s">${esc(pack.name)}: <span>the proposal in one document</span></h2>` +
-        `<p class="para dim">The drawings, the structure of the LLP, the order of payment and the risk disclosure. Investor Relations sends it after a short conversation.</p>` +
-        `<div><a class="btn lead" href="/collection/${pack.vehicle.slug}/enquire?about=pack">Request the pack ${NE}</a></div></div></section>`
+      ? `<section class="hm-sec hm-pack"><span class="eb">The offering pack</span><h2 class="h2">${esc(pack.name)}, <span>in one document.</span></h2>` +
+        '<p class="para">Drawings, LLP structure, order of payment and risks. Investor Relations sends it after a short conversation.</p>' +
+        `<div><a class="btn lead" href="/collection/${pack.vehicle.slug}/enquire?about=pack">Request the pack ${NE}</a><button type="button" class="hm-play" data-iris>Ask IRIS a question</button></div></section>`
       : "") +
     '<section class="who"><div><span class="eb">Who we are</span><p class="q"><b>You own.</b> We steward.<br>You decide.</p></div>' + // vocab-lint-ignore — ratified brand line, L1-02 §514
-    '<div><p class="para">Getaway Collective is a brand of NAVINA Structures Pvt Ltd. NAVINA forms each retreat&rsquo;s LLP, invites its partners and governs it for them. The promoters, Nikhil Deshpande and Shirisha Avanchi, are NAVINA&rsquo;s directors and shareholders and invest in each estate in their own names. NAVINA holds no equity in any estate.</p><a class="btn dark" href="/about">Learn more</a></div></section>';
+    '<div><p class="para">Getaway Collective is a brand of NAVINA Structures Pvt Ltd, which forms each estate&rsquo;s LLP and governs it for its partners. It holds no equity in any estate.</p><a class="btn dark" href="/about">About us</a></div></section>';
   return <Mount html={html} />;
 }
 

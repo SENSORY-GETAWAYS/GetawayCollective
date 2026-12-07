@@ -71,12 +71,12 @@ export const MANIFESTO =
 export const TRIO = [
   { name: "Ridge", sub: "38 m² + courtyard", svg: '<path d="M20 170H180" stroke="{ink:stone}"/><path d="M40 170V110H160V170" fill="{ink:moss}" fill-opacity=".25" stroke="{ink:bone}"/><path d="M40 110V96H160V110" fill="none" stroke="{ink:bone}"/><path d="M160 150H185V170" fill="none" stroke="{ink:stone2}" stroke-dasharray="3 3"/>' },
   { name: "Expanse", sub: "36 m² + deck · +3.8 m", svg: '<path d="M20 170H180" stroke="{ink:stone}"/><path d="M50 170V120H150V170" fill="none" stroke="{ink:stone2}"/><path d="M30 120V70H170V120" fill="{ink:slate}" fill-opacity=".3" stroke="{ink:bone}"/><path d="M170 106H190" stroke="{ink:bone}"/><text x="176" y="100" fill="{ink:stone2}" font-size="9" font-family="Space Mono">+3.8</text>' },
-  { name: "Voyager", sub: "52 m² + porch", svg: '<path d="M20 170H180" stroke="{ink:stone}"/><path d="M40 170V100L100 40L160 100V170" fill="{ink:ember}" fill-opacity=".25" stroke="{ink:bone}"/><path d="M100 40V170" stroke="{ink:stone}" stroke-dasharray="3 4"/><text x="104" y="104" fill="{ink:stone2}" font-size="9" font-family="Space Mono">5.5 m void</text>' },
+  { name: "Voyager", sub: "52 m² + porch", svg: '<path d="M20 170H180" stroke="{ink:stone}"/><path d="M40 170V100L100 40L160 100V170" fill="{ink:ember}" fill-opacity=".25" stroke="{ink:bone}"/><path d="M100 40V170" stroke="{ink:stone}" stroke-dasharray="3 4"/>' },
 ] as const;
 
 export const NEXT_ESTATES = [
   { name: "Nine Hills", line: "Located in the Sakleshpur hills, Malnad | 5 acres · 12–20 keys · pipeline", pal: "nine", hour: 9, href: "/collection/nine-hills" },
-  { name: "Wildwood", line: "Located at Aranthodu, Dakshina Kannada | 12 acres, the largest holding · pipeline", pal: "wild", hour: 19, href: "/collection/wildwood" },
+  { name: "Wildwood", line: "Located at Aranthodu, Dakshina Kannada | 12 acres · lease and title being completed · pipeline", pal: "wild", hour: 19, href: "/collection/wildwood" },
   { name: "Tidal Club", line: "Located at Yermal, Udupi coast | 16 villas and the Club · pipeline", pal: "coast", hour: 7, href: "/collection/tidal-club" },
 ] as const;
 

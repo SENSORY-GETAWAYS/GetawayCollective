@@ -131,6 +131,29 @@ export const PAGES: Record<string, SitePage> =  {
     ]
    },
    {
+    "h": "Who it suits"
+   },
+   {
+    "rows": [
+     ["Capital you can set aside", "Each estate sets its own lock-in. At Seaside Confluence it is 36 months from financial close. After it, you offer your units to fellow partners first."],
+     ["One place, not a portfolio", "You own a share of one estate you can visit, with its own accounts."],
+     ["A say in it", "Partners decide together, each vote weighted by what they hold."],
+     ["Nights of your own", "One night a year for each 1% you hold, from handover."]
+    ]
+   },
+   {
+    "p": "Investing from outside India, or for a family office? <a class=\"tx-u\" href=\"/answers\">The answers</a> cover who can invest and how much one partner may hold."
+   },
+   {
+    "h": "What to check before you join an estate"
+   },
+   {
+    "list": ["Land and approvals", "Control: who decides, and by what share", "Costs and payouts: who is paid before the partners", "Nights: when they start and how they are shared", "Transfer: the lock-in and how units move", "If the project changes: delay, cost, loan or funding"]
+   },
+   {
+    "p": "Each estate&rsquo;s own page sets these out. <a class=\"tx-u\" href=\"/collection\">Choose an estate to read them</a>."
+   },
+   {
     "h": "Who is behind it"
    },
    {

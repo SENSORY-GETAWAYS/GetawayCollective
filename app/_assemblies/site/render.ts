@@ -204,7 +204,7 @@ export function FIN(E: SiteEstate, R: Reading) {
   const full = o.available <= 0;
   let h = `<section class="fin" id="${k}-capital"><span class="eb">Capital</span>` +
     `<h2 class="h2">${o.units} units offered. <span>${full ? "All held." : `${o.available} available.`}</span></h2>` +
-    `<p class="para fin-lead">${heldBy(v).label === "Held by" ? `${esc(v.registeredName)} holds ${E.name}.` : `${E.name} is to be held by ${esc(v.registeredName)}, which is not yet incorporated.`} ` +
+    `<p class="para fin-lead">${heldBy(v).label === "Held by" ? `${esc(v.registeredName)} holds ${E.name}.` : `${E.name} is to be held by ${esc(v.registeredName)}, which is not yet incorporated.${full ? "" : " The LLP will be formed once all investment commitments are received."}`} ` +
     (v.stack.uses ? `${rupees(v.stack.projectTotal - v.stack.land)} in cash builds it; with the land, ${rupees(v.stack.projectTotal)} in all. ` : "") +
     `The offering letter governs every figure below.</p>`;
   /* The capital, drawn: what the estate is spent on beside where the money
