@@ -474,6 +474,12 @@
    both words fit: a cell never shrinks below its longest word, it takes the row. */
 @media (max-width:560px){.site .tx-figs:not(:has(> div:nth-child(3):last-child)){display:flex;flex-wrap:wrap}
 .site .tx-figs:not(:has(> div:nth-child(3):last-child)) > div{flex:1 1 calc(50% - var(--gc-sp-3xs))}}
+/* Wider than a phone, the same rule at four, three or two to a row: a cell never
+   shrinks below its longest word, so a word is never cut by the next tile. */
+@media (min-width:561px){.site .tx-figs{display:flex;flex-wrap:wrap}
+.site .tx-figs > div{flex:1 1 calc((100% - 3 * var(--gc-sp-3xs)) / 4)}
+.site .tx-figs:has(> div:nth-child(3):last-child) > div{flex-basis:calc((100% - 2 * var(--gc-sp-3xs)) / 3)}}
+@media (min-width:561px) and (max-width:900px){.site .tx-figs:not(:has(> div:nth-child(3):last-child)) > div{flex-basis:calc((100% - var(--gc-sp-3xs)) / 2)}}
 .site .tx-people{display:grid;gap:calc(var(--gc-sp-3xs) * 3.5)}
 .site .person{--c:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:calc(var(--gc-sp-3xs) * 7);background:var(--panel);--mute:var(--gc-s-mute);--line:var(--gc-s-line);padding:calc(var(--gc-sp-3xs) * 7);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)*2),calc(100% - var(--c)) 100%,0 100%,0 calc(var(--c)*2))}
 .site .person.lead{grid-template-columns:220px minmax(0,1fr);background:var(--gc-s-rim)}
