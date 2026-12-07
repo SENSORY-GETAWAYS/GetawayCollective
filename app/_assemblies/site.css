@@ -358,7 +358,7 @@
 .site .tx-lead{margin:calc(var(--gc-sp-3xs) * 4.5) 0 0;font:500 18px/1.55 var(--text);color:var(--gc-s-mist);max-width:60ch}
 .site .tx-hero.lt .tx-lead{color:var(--gc-s-stone)}
 .site .tx-meta{margin:calc(var(--gc-sp-3xs) * 3.5) 0 0;font-size:11.5px;color:var(--mute);letter-spacing:.06em}
-.site .tx-body{max-width:860px;margin:0 auto;padding:var(--sec) var(--gut) var(--sec);display:grid;gap:calc(var(--gc-sp-3xs) * 5.5)}
+.site .tx-body{max-width:860px;margin:0 auto;padding:var(--sec) var(--gut) var(--sec);display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--gc-sp-3xs) * 5.5)}
 .site .tx-body.lt{max-width:none;background:var(--light);color:var(--ink);--mute:var(--gc-s-ash);--line:var(--gc-hairline);padding:0 var(--gut) var(--sec)}
 .site .mk>canvas.film{position:absolute;inset:0;height:100%}
 .site .tx-h2{margin:calc(var(--gc-sp-3xs) * 8.5) 0 0;font:800 clamp(26px,3vw,40px)/1 var(--display);letter-spacing:-.03em}
@@ -470,6 +470,10 @@
 .site .lt .tx-rows .ab{color:var(--gc-s-ash)}
 .site .tx-figs:has(> div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){.site .tx-figs:has(> div:nth-child(3):last-child){grid-template-columns:1fr}}
+/* A figure is often a word at figure size. On a phone, two to a row only while
+   both words fit: a cell never shrinks below its longest word, it takes the row. */
+@media (max-width:560px){.site .tx-figs:not(:has(> div:nth-child(3):last-child)){display:flex;flex-wrap:wrap}
+.site .tx-figs:not(:has(> div:nth-child(3):last-child)) > div{flex:1 1 calc(50% - var(--gc-sp-3xs))}}
 .site .tx-people{display:grid;gap:calc(var(--gc-sp-3xs) * 3.5)}
 .site .person{--c:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:calc(var(--gc-sp-3xs) * 7);background:var(--panel);--mute:var(--gc-s-mute);--line:var(--gc-s-line);padding:calc(var(--gc-sp-3xs) * 7);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)*2),calc(100% - var(--c)) 100%,0 100%,0 calc(var(--c)*2))}
 .site .person.lead{grid-template-columns:220px minmax(0,1fr);background:var(--gc-s-rim)}
