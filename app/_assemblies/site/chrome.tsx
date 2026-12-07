@@ -38,8 +38,10 @@ export function SiteSymbols() {
 
 const NAV = [
   /* 15 Oct 2026 (audit, section 3): what a visitor looks for, in that order. Team sits under About and in the footer. */
-  ["/collection", "Estates"], ["/how-it-works", "Ownership"], ["/how-to-qualify", "How to join"], ["/about", "About"], ["/journal", "Journal"],
+  ["/collection", "Collection"], ["/journal", "Journal"], ["/how-it-works", "How it works"],
 ] as const;
+/* GC-00-WO-001, 7 Dec 2026: the bar carries five things. The phone menu and the footer keep these. */
+const MORE = [["/how-to-qualify", "How to join"], ["/about", "About"]] as const;
 
 /**
  * Who is reading, read once. 25 Sep 2026: the bar had no sign-in at all,
@@ -175,10 +177,10 @@ export function SiteNav() {
       <button ref={btn} type="button" className="nav-menu" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
         {open ? "Close" : "Menu"}
       </button>
-      <Link className="btn btn-s nav-enq" href="/contact"><span className="enq-wide">Contact Investor Relations</span><span className="enq-narrow">Contact</span></Link>
+      <Link className="btn btn-s nav-enq" href="/contact">Enquire</Link>
       <div ref={panel} id="site-menu" className="nav-panel" hidden={!open}>
         <nav aria-label="Menu">
-          {NAV.map(([href, label]) => (
+          {[...NAV, ...MORE].map(([href, label]) => (
             <Link key={href} href={href} aria-current={here(href) ? "page" : undefined}>{label}</Link>
           ))}
         </nav>
@@ -217,6 +219,7 @@ export function SiteFooter() {
           <span className="eb">Contact</span>
           <Link href="/contact">Contact Investor Relations</Link><Link href="/collection/seaside-confluence#waitlist">Seaside Confluence waitlist</Link>
           <Link href="/sign-in">Sign in</Link>
+          <button type="button" className="foot-srch" onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH))}>Search the site</button>
           <span className="mono sel foot-addr">ir@getawaycollective.co</span>
         </div>
         <div className="sub">
@@ -230,7 +233,7 @@ export function SiteFooter() {
         <div>
           <div className="triad">
             <span><b>Getaway Collective</b> is a brand of NAVINA Structures Pvt Ltd.</span>
-            <span>Each estate is held in <b>its own LLP</b>, owned by its partners.</span>
+            <span>Each estate is held, or to be held, in <b>its own LLP</b>, owned by its partners.</span>
             <span><b>Sensory Getaways</b> is the operating partner.</span>
           </div>
           {/* Copy review R1, 20 Oct 2026: the one risk line, once per page, in place of every repetition. */}
