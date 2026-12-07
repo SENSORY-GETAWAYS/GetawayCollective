@@ -127,7 +127,7 @@ export function estateDocket(v: Vehicle, name: string, publishable: boolean, com
         : publishable
         ? `The drawings, the structure of the LLP, ${v.operating.cascade?.length ? "the order of payment" : "the waterfall"} and the risk disclosure, in one document. Sent after a short qualification.`
         : "Not yet published: the figures it would be priced from are still being confirmed.",
-      links: publishable && !complete ? [["Request the pack", `/collection/${v.slug}/enquire`], ["How to qualify", "/how-to-qualify"]] : [],
+      links: publishable && !complete ? [[v.lifecycle === "preview" ? "Get updates" : "Request the pack", `/collection/${v.slug}/enquire`], ["How to qualify", "/how-to-qualify"]] : [],
     },
     {
       label: "Land", eyebrow: "Land and title", title: v.landArea,

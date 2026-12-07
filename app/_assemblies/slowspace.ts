@@ -644,7 +644,7 @@ export { inr };
   if (disagreements.length && registered.length === 0) {
     throw new Error(
       `The public Property row for ${SITE.assetId} disagrees with the canon, and nothing in ` +
-      `constants/vehicles.ts CONFLICTS explains why:\n  ` +
+      `constants/vehicle-conflicts.ts explains why:\n  ` +
       disagreements.join("\n  "),
     );
   }

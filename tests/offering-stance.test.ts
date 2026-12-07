@@ -9,9 +9,10 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  CONFLICTS, VEHICLES, blockingFor, endsWithPartners, isOpen, openVehicles, publishable,
+  VEHICLES, blockingFor, endsWithPartners, isOpen, openVehicles, publishable,
   stanceFor, vehicleByKey,
 } from "../constants/vehicles";
+import { CONFLICTS } from "../constants/vehicle-conflicts";
 import { dossierFor } from "../app/_assemblies/investordossier";
 import {
   IS_FULLY_SUBSCRIBED, REMAINING_BPS, SITE, SUBSCRIBED_UNITS, UNITS_IN_VEHICLE,
@@ -107,8 +108,9 @@ describe("the register is settled", () => {
     const blocking = blockingFor("wildwood");
     expect(blocking.length).toBeGreaterThanOrEqual(6);
     expect(publishable(vehicleByKey("wildwood")!).ok).toBe(false);
-    expect(JSON.stringify(blocking)).toContain("Do not close equity");
-    for (const c of blocking) expect(c.settledBy.length).toBeGreaterThan(10);
+    const words = CONFLICTS.filter((c) => blocking.some((b) => b.id === c.id));
+    expect(JSON.stringify(words)).toContain("Do not close equity");
+    for (const c of words) expect(c.settledBy.length).toBeGreaterThan(10);
   });
 
   it("stamps each settled conflict with the date it was settled", () => {

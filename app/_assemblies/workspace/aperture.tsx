@@ -17,7 +17,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  CONFLICTS, LIFECYCLE_LABEL, BUILD_LABEL, VEHICLES, WATERFALL_STAGES, publishable, stanceFor, type Vehicle, poolText
+  CONFLICT_FLAGS, LIFECYCLE_LABEL, BUILD_LABEL, VEHICLES, WATERFALL_STAGES, publishable, stanceFor, type Vehicle, poolText
 } from "@/constants/vehicles";
 import { rupees, rupeesFull } from "../site/registry";
 import { ApertureMark, OPENINGS, type Opening } from "./frame";
@@ -29,7 +29,7 @@ interface Field { readonly label: string; readonly value: string; readonly from:
 const pct = (bps: number | null | undefined) => (bps == null ? "Not stated" : `${(bps / 100).toFixed(bps % 100 ? 2 : 0)}%`);
 
 /** Open items on the record for a vehicle: a conflict not yet marked settled. */
-export const openItems = (v: Vehicle) => CONFLICTS.filter((c) => c.vehicle === v.key && !/SETTLED/.test(c.what));
+export const openItems = (v: Vehicle) => CONFLICT_FLAGS.filter((c) => c.vehicle === v.key && !c.settled);
 
 /** Raising, subscribed or forming, read from the offering and the lifecycle — a
  *  forming vehicle also resolves to a waitlist, and must not read "subscribed". */

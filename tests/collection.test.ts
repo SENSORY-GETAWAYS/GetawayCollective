@@ -13,9 +13,10 @@
 
 import { describe, it, expect } from "vitest";
 import {
-  VEHICLES, CONFLICTS, conflictsFor, blockingFor,
+  VEHICLES, conflictsFor, blockingFor,
   publishable, promoterBps, waterfallState,
 } from "../constants/vehicles";
+import { CONFLICTS } from "../constants/vehicle-conflicts";
 import {
   ESTATES, estateOf, estateById, standardsBreached, TOTAL_KEYS,
   ARCHITECTURAL_LANGUAGE, PLATFORM_CONSTITUTION, MAX_KEY_SQFT,
