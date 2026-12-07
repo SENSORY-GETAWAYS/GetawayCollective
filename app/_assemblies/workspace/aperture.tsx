@@ -17,7 +17,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  CONFLICTS, LIFECYCLE_LABEL, BUILD_LABEL, VEHICLES, WATERFALL_STAGES, publishable, stanceFor, type Vehicle,
+  CONFLICTS, LIFECYCLE_LABEL, BUILD_LABEL, VEHICLES, WATERFALL_STAGES, publishable, stanceFor, type Vehicle, poolText
 } from "@/constants/vehicles";
 import { rupees, rupeesFull } from "../site/registry";
 import { ApertureMark, OPENINGS, type Opening } from "./frame";
@@ -43,7 +43,7 @@ export function fieldsOf(v: Vehicle): readonly Field[] {
     { label: "Place", value: v.jurisdiction, from: "public" },
     { label: "Keys", value: String(v.keys), from: "public" },
     { label: "Stage", value: `${LIFECYCLE_LABEL[v.lifecycle]} · ${BUILD_LABEL[v.buildStage].toLowerCase()}`, from: "public" },
-    { label: "Offering", value: stance.kind === "open" ? `${stance.unitsAvailable} of ${o.units} units available` : v.lifecycle === "forming" ? "In the pipeline · not yet open for subscription" : o.available <= 0 ? "Fully subscribed · waitlist open" : "Not open", from: "public" },
+    { label: "Offering", value: stance.kind === "open" ? `${stance.unitsAvailable} of ${o.units} units available` : v.lifecycle === "forming" ? "In the pipeline · not yet open for subscription" : v.lifecycle === "preview" ? "Private preview · not open to subscribe" : o.available <= 0 ? "Fully subscribed · waitlist open" : "Not open", from: "public" },
   ];
   if (ok) {
     f.push(
@@ -60,7 +60,7 @@ export function fieldsOf(v: Vehicle): readonly Field[] {
     { label: "Held by", value: v.registeredName + (v.llpin ? ` · LLPIN ${v.llpin}` : " · LLPIN not yet issued"), from: "partner" },
     { label: "Decisions", value: v.governance ? `Ordinary above ${pct(v.governance.ordinaryBps)} · special at ${pct(v.governance.specialBps)}` : "Thresholds not yet stated", from: "partner" },
     { label: "To partners", value: pct(v.operating.waterfall?.toPartners), from: "partner", tone: "money" },
-    { label: "Nights", value: v.entitlement ? `${v.entitlement.nightPoolMin}–${v.entitlement.nightPoolMax} a year, from ${v.entitlement.begins}` : "Allocation rule not yet set", from: "partner" },
+    { label: "Nights", value: v.entitlement ? `${poolText(v.entitlement)} a year, from ${v.entitlement.begins}` : "Allocation rule not yet set", from: "partner" },
     { label: "Waterfall", value: v.operating.waterfall ? WATERFALL_STAGES.map(([k, n]) => `${n.replace(/^\d /, "")} ${pct(v.operating.waterfall![k])}`).join(" · ") : "Not stated", from: "office" },
     { label: "Subscribed", value: `${o.subscribed} of ${o.units} offered · sponsor ${rupees(o.promoter)}`, from: "office", tone: "money" },
     { label: "Open items", value: items.length ? `${items.length} · ${items.filter((c) => c.severity === "blocking").length} blocking` : "None", from: "office", tone: items.length ? "warn" : undefined },

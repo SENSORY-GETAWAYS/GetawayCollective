@@ -130,7 +130,7 @@ export function Footer() {
           </div>
           <div>
             <h3>Sensory Getaways</h3>
-            <p className="t-body-s dim">Operates the properties under contract.</p>
+            <p className="t-body-s dim">The operating partner.</p>
           </div>
         </div>
 

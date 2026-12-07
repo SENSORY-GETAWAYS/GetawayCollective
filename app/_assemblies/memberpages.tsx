@@ -24,7 +24,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { VEHICLES, TENURE_LABEL, vehicleBySlug, type Vehicle } from "@/constants/vehicles";
+import { VEHICLES, TENURE_LABEL, vehicleBySlug, type Vehicle, poolText } from "@/constants/vehicles";
 import { rupees, rupeesFull } from "./site/registry";
 import { WsFrame, type WsTab } from "./workspace/frame";
 import { ApertureCard, stateOf } from "./workspace/aperture";
@@ -169,7 +169,7 @@ function EstateViews({ v, view, preview, person, account }: { v: Vehicle; view: 
     <Section eb="Entitlement" title="Nights that follow <span>your share.</span>"
       note="This platform records the entitlement only. Choosing and arranging nights is done with the operating partner, Sensory Getaways, not here.">
       <div className="ws-card iv-card"><Rows rows={e ? [
-        ["Night pool", `${e.nightPoolMin} to ${e.nightPoolMax} nights a year across the estate`], ["Held back for operations", `${e.reservedDays} days`],
+        ["Night pool", `${poolText(e)} nights a year across the estate`], ["Held back for operations", `${e.reservedDays} days`],
         ["Begins", e.begins], ["Your share", "In proportion to your equity"], ["Carried forward", "No; unused nights do not accrue"],
       ] : [["Night pool", "The allocation rule is not yet set for this estate"], ["Your share", "In proportion to your equity, once set"]]} /></div>
     </Section>

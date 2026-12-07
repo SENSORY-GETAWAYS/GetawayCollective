@@ -9,7 +9,8 @@
  *   1. the slots: every unit offered, and which are free
  *   2. the allocation: choose units and see the capital, the share of the
  *      estate, the vote, the nights, what is paid today and what is left
- *   3. the payment: the same holding deposit, to the same LLP (lib/deposit.ts)
+ *   3. the payment: the holding deposit, by bank transfer only. No card or
+ *      online checkout (founder, 7 Dec 2026)
  *   4. the hold: its reference and where it stands, here and by email
  *
  * Every figure is the register's (constants/vehicles.ts). The units shown as
@@ -93,7 +94,7 @@ export async function SiteReserve({ vehicle: param }: { vehicle: string }) {
         tile("capital", "Your capital", first.capital, `at ${rupees(o.unitPrice)} a unit`) +
         tile("share", "Share of the estate", first.share, "your vote carries the same weight") +
         tile("nights", "Nights a year", first.nights, "one night for each 1% held, from handover") +
-        tile("deposit", "Paid today", rupeesFull(deposit), "flat, whatever you take; refundable until you sign") +
+        tile("deposit", "Holding deposit", rupeesFull(deposit), "by bank transfer, flat; refundable until you sign") +
         tile("balance", "Balance at signing", first.balance, "settled offline, with the Vehicle Agreement") +
         "</div>" +
         '<p class="rsv-note">Capital is at risk, and nothing here forecasts a return. The deposit holds your slot; it buys nothing on its own and makes nobody a partner.</p>'
@@ -103,12 +104,12 @@ export async function SiteReserve({ vehicle: param }: { vehicle: string }) {
   const blocks: Block[] = [
     { html: panel },
     ...(free > 0
-      ? [{ h: "Reserve your slot" } as Block,
+      ? [{ h: "Paying the holding deposit" } as Block,
          { deposit: { vehicle: v.slug, payee: v.registeredName, incorporated: !!v.llpin, amount: rupeesFull(deposit), available: free, unitPrice: rupees(o.unitPrice) } } as Block]
       : []),
-    { h: "What happens after you pay" },
+    { h: "What happens next" },
     { steps: [
-      ["Your slot is reserved", `The units you chose are held in your name at once. You see a reference on this page and receive it by email, with a link back to where your hold stands.`],
+      ["Your transfer is matched", "Investor Relations matches your bank transfer to you and confirms in writing which units are held. Nothing is held until then."],
       ["KYC, alongside", "Investor Relations writes to you about identity checks. They run at your pace and are complete before you sign."],
       ["Read, then sign", `You receive the offering letter, the LLP agreement and the risk disclosure. If you go ahead, you sign the Vehicle Agreement and settle the balance with ${esc(v.registeredName)}.`],
       ["Or change your mind", "Until the Vehicle Agreement is signed, the deposit is refundable in full. Write to Investor Relations and it is returned."],
@@ -116,14 +117,14 @@ export async function SiteReserve({ vehicle: param }: { vehicle: string }) {
     { rows: [
       ["Paid to", `${esc(depositPayeeLine(v))}.${v.llpin ? "" : " The partnership is not yet incorporated."}`],
       ["Refund", "In full, until the Vehicle Agreement is signed"],
-      ["Payment", "Card, UPI or netbanking through Razorpay. Payment details never reach this site."],
+      ["Payment", "Bank transfer only. No card or online payment is taken on this site."],
       ["Questions", '<span class="mono sel">ir@getawaycollective.co</span>'],
     ] },
-    { links: [[`Back to ${esc(name)}`, `/collection/${v.slug}`], ["The investment", `/collection/${v.slug}/investment`], ["Risk", `/collection/${v.slug}/risk`], ["Ask first", `/collection/${v.slug}/enquire`]] },
+    { links: [["Ask how to pay", `/collection/${v.slug}/enquire`, "lead"], [`Back to ${esc(name)}`, `/collection/${v.slug}`], ["The investment", `/collection/${v.slug}/investment`], ["Risk", `/collection/${v.slug}/risk`]] },
   ];
   const P = {
     ...base, key: `${v.key}-reserve`, eyebrow: `${esc(name)} · Reserve`, title: "Reserve <span>your slot.</span>",
-    lead: `Choose your units, see exactly what they are, and hold them with a ${rupeesFull(deposit)} deposit. Refundable in full until you sign.`,
+    lead: `Choose your units and see exactly what they are. A ${rupeesFull(deposit)} holding deposit, paid by bank transfer, holds them. Refundable in full until you sign.`,
     blocks,
   } as unknown as SitePage;
   return <div className={`pg${P.img ? " pg-col" : ""}`} dangerouslySetInnerHTML={{ __html: toPublic(fill(TXT(P))) }} />;

@@ -364,7 +364,7 @@ export function CapitalExplainer() {
             {[
               ["Getaway Collective", "Governs. Holds NO equity in the vehicles it governs."],
               ["The Vehicle", "Owns the land title. Funded and owned by its Members."],
-              ["Sensory Getaways", "Operates under contract. Measured on SLA."],
+              ["Sensory Getaways", "Operating partner, under contract. Measured on SLA."],
             ].map(([h, b]) => (
               <div key={h} className="panel on-panel" style={{ flex: "1 1 240px" }}>
                 <h3 className="t-subheading">{h}</h3>

@@ -19,7 +19,7 @@ import { PAGES } from "@/content/site/pages";
 import { COLLECTION, FAQ, HOME_JOURNAL, HOME_STACK, MANIFESTO, NEXT_ESTATES, TRIO, type CollectionEstate } from "@/content/site/home";
 import { JOURNAL, KIND_LABEL } from "@/content/journal";
 import { DOCUMENTS } from "@/content/legal";
-import { VEHICLES, vehicleBySlug } from "@/constants/vehicles";
+import { VEHICLES, stanceFor, vehicleBySlug } from "@/constants/vehicles";
 import { PROPERTIES } from "../data";
 import { type CalcEstate } from "./calc";
 import { chapterContent } from "../propertychapter";
@@ -90,7 +90,7 @@ export function SiteHome() {
   /* An estate's own picture, where it has one (content/site/media.ts); its drawn film otherwise. */
   const imgOf = (href: string) => COLLECTION.find((c) => c.href === href)?.img;
   /* Wave 1: the promoters' money in each estate, from its register; private estates omitted. */
-  const stakes = VEHICLES.filter((v) => v.lifecycle !== "forming" && v.offering.promoter > 0n && !ownershipPrivate(v.slug)).map((v) =>
+  const stakes = VEHICLES.filter((v) => v.lifecycle !== "forming" && v.offering.promoter > 0n && !v.offering.promoterPrivate && !ownershipPrivate(v.slug)).map((v) =>
     `${esc(publicName(v))}: ${rupees(v.offering.promoter)} of ${rupees(v.offering.totalEquity)} of equity${v.offering.promoterIs ? ", as the land they bring" : ""}`).join("; ");
   const html =
     // ── who we are, and what is offered ──
@@ -107,7 +107,7 @@ export function SiteHome() {
     '<span class="plate-tag hero-tag">Illustration · unbuilt</span>' +
     '<h1 class="hp">Own a share of <span>a retreat in India.</span></h1>' +
     '<div class="hero-foot"><span></span>' +
-    '<div class="hero-own"><p>Getaway Collective brings partners together to own individual retreats in India.</p><p>Each retreat is held in its own LLP (a limited liability partnership), and you are invited to join it as a partner. A hospitality operator runs the place. The partners own all of it.</p>' +
+    '<div class="hero-own"><p>Getaway Collective brings partners together to own individual retreats in India.</p><p>Each retreat is held in its own LLP (a limited liability partnership), and you are invited to join it as a partner. An operating partner runs the place. The partners own all of it.</p>' +
     `<div class="hero-act"><a class="btn lead" href="/collection">Explore the collection ${NE}</a><a class="hero-link" href="/how-it-works">How ownership works</a><button type="button" class="hero-link hero-play" hidden>Play the film</button></div>` +
     '</div></div></section>' +
     /* The manifesto is read, not revealed a word at a time. */
@@ -134,7 +134,7 @@ export function SiteHome() {
     /* Copy review R1: the structure the whole site rests on, stated once. */
     /* Card #9 (GC-18, founder, 6 Nov 2026): four numbered steps in place of the long block. */
     '<section class="spv gr-sage"><div class="center gut"><span class="eb">The structure</span><h2 class="h2">How one estate <span>is held</span></h2>' +
-    '<ol class="spv-steps"><li>Partners buy units in the estate&rsquo;s LLP. The promoters hold units too, on the same terms.</li><li>The LLP owns the land and the buildings, in its own name.</li><li>NAVINA Structures Pvt Ltd forms the LLP, keeps its register and reports to partners.</li><li>Sensory Getaways runs the estate under contract to the LLP.</li></ol>' +
+    '<ol class="spv-steps"><li>Partners buy units in the estate&rsquo;s LLP. The promoters hold units too, on the same terms.</li><li>The LLP owns the land and the buildings, in its own name.</li><li>NAVINA Structures Pvt Ltd forms the LLP, keeps its register and reports to partners.</li><li>Sensory Getaways is the operating partner, under contract to the LLP.</li></ol>' +
     '<p class="spv-act"><a class="btn" href="/how-it-works">See how ownership works</a></p></div></section>' +
     /* Wave 1, GC-19-CT-001 R4 (founder, 23 Oct 2026): who it suits and who is
        behind it, in the investor's words. Figures from the register; Solace's
@@ -148,7 +148,7 @@ export function SiteHome() {
     '<section class="parties gr-haze"><div class="fit-h"><span class="eb">Who is behind it</span><h2 class="h2">Three parties, <span>each with one job.</span></h2></div><dl>' +
     '<div><dt>NAVINA Structures Pvt Ltd</dt><dd>Forms each estate&rsquo;s LLP and governs it, as Getaway Collective, its brand. It holds your deposit as a fiduciary until you are admitted, keeps the register, runs the votes and reports to partners. It holds no equity, and is paid from one disclosed stage of revenue.</dd></div>' +
     `<div><dt>The promoters</dt><dd>Nikhil Deshpande and Shirisha Avanchi, NAVINA&rsquo;s directors and shareholders, invest alongside you in their own names: the same units, on the same terms, paid at the same stage, so their money rises and falls with yours.${stakes ? ` ${stakes}.` : ""}</dd></div>` +
-    '<div><dt>Sensory Getaways</dt><dd>Runs each estate: the guests, the staff and the upkeep. It is measured on agreed service levels and answers to the partners&rsquo; vote.</dd></div>' +
+    '<div><dt>Sensory Getaways</dt><dd>The operating partner for each estate: the guests, the staff and the upkeep. It is measured on agreed service levels and answers to the partners&rsquo; vote.</dd></div>' +
     '</dl></section>' +
     /* Card #12 (GC-18): what to check before joining. The card links each item to the estate's Terms and
        economics page; there is no single page for that, so the heading links to the collection. */
@@ -172,7 +172,7 @@ export function SiteHome() {
     '<div><p class="para">Each estate is assembled from the same three architectural systems: one on the ground, one lifted to the horizon, one opened into volume. The land changes; the standard does not. That is how a small place can be built as carefully the tenth time as the first.</p>' +
     '<a class="btn gray" href="/collection/slowspace-solace#concept">See them at Solace</a></div></section>' +
     `<section class="fullbleed">${plate("creek/night")}<div class="cap"><span class="eb">Run by our operating partner</span>` +
-    '<h2 class="h2">You own it. <span>Nobody asks you to run it.</span></h2><p class="para">Sensory Getaways operates every estate under a Commercial Services Agreement, measured on service levels and paid from the first stage of the waterfall. Partners decide; the operator delivers.</p>' +
+    '<h2 class="h2">You own it. <span>Nobody asks you to run it.</span></h2><p class="para">Sensory Getaways is the operating partner for every estate, under a Commercial Services Agreement, measured on service levels and paid from the first stage of the waterfall. Partners decide; the operating partner delivers.</p>' +
     '<a class="btn" href="/operating-partner">The operating partner</a></div></section>' +
     // ── the Journal, and the pack ──
     '<section class="news"><div class="center gut"><h2 class="h2">From the <span>Journal</span></h2></div><div class="rail">' +
@@ -461,7 +461,8 @@ function calcEstates(): CalcEstate[] {
       maxUnits: v.offering.available > 0 ? v.offering.available : v.offering.units,
       yieldPct: p.yield.v, yieldClass: String(p.yield.conf), basis: p.yieldBasis!, fromYear: 3,
       equity: R(v.offering.totalEquity),
-      poolMin: v.entitlement?.nightPoolMin ?? 0, poolMax: v.entitlement?.nightPoolMax ?? 0,
+      /* One night per 1% of investment where a record states no pool of its own (founder). */
+      poolMin: v.entitlement?.nightPoolMin ?? 100, poolMax: v.entitlement?.nightPoolMax ?? 100,
       nightly: R(v.operating.adr),
       status: v.offering.available > 0 ? "open, raising" : "fully subscribed, waitlist",
     }))
@@ -473,7 +474,7 @@ export function SiteQualify() {
   const S = PASSPORT_STAGES;
   const estates = calcEstates();
   const lead = estates[0];
-  const openV = VEHICLES.find((v) => v.offering.available > 0 && v.offering.deposit);
+  const openV = VEHICLES.find((v) => stanceFor(v).kind === "open");
   const deposit = openV?.offering.deposit;
   const openPct = openV ? Number((openV.offering.unitPrice * 1000n) / openV.offering.totalEquity) / 10 : 0;
   const hold = deposit ? rupeesFull(deposit) : null;
@@ -492,13 +493,13 @@ export function SiteQualify() {
       /* 15 Oct 2026 (audit GC-02): one rule everywhere, the founder's of 6 Oct. */
       tile("Nights of your own", openV ? `One night a year for each 1% of an estate you hold, from handover. At ${esc(publicName(openV))}, open now, one unit is ${openPct}% of the equity, so ${Math.floor(openPct + 1e-9)} nights a year.` : "One night a year for each 1% of an estate you hold, from handover.") +
       tile("Modelled income", lead ? `Distributions follow the payment order. At ${esc(lead.name)} the modelled base-case yield is ${lead.yieldPct}% a year, ${esc(lead.basis)}.` : "Distributions follow the payment order, from stabilised occupancy.") +
-      tile("Run for you", "Sensory Getaways runs every estate day to day, measured on agreed service levels.") +
+      tile("Run for you", "Sensory Getaways is the operating partner for every estate, day to day, measured on agreed service levels.") +
       tile("A vote", "Partners decide together, each vote weighted by holding.") +
       `</div>` },
     { h: "Three steps" },
     { steps: [
       ["Sign in and read", "One email address opens every estate, its drawings and its figures. A short suitability questionnaire opens the full offering documents, with a decision within 15 working days."],
-      ["Hold your units", `Hold your units online${hold ? ` with a ${hold} deposit` : ""}. It is paid to NAVINA Structures Pvt Ltd, the company forming the estate's LLP, which holds it as a fiduciary until partners are admitted. It is refundable in full until you sign the LLP agreement.`],
+      ["Hold your units", `${hold ? `Hold your units with a ${hold} deposit` : "No offering is open to reserve today. When one is, a deposit holds your units"}, paid by bank transfer into escrow. It goes to NAVINA Structures Pvt Ltd, the company forming the estate's LLP, which holds it as a fiduciary until partners are admitted. It is refundable in full until you sign the LLP agreement.`],
       ["Sign, and become a partner", "Identity checks complete alongside your reading, at your pace. You sign the LLP agreement and settle your units; from then you vote, receive distributions and, from handover, your nights."],
     ] },
     { p: "Why identity checks: partners own real land together, and the law asks the partnership to know each partner before admitting them. That is why the checks come last." },
@@ -598,8 +599,8 @@ export function SiteOperator() {
   blocks.push({ links: [["How it works", "/how-it-works"], ["The collection", "/collection"]] });
   const P: SitePage = {
     key: "operator", path: "/operating-partner", light: 1, eyebrow: "The operating partner",
-    title: "Sensory Getaways runs every estate, <span>measured and paid for one job.</span>",
-    lead: "Each estate is a single asset in its own limited liability partnership (LLP). Sensory Getaways runs it day to day, under contract to that LLP. This page sets out what it does, how it is measured and how it is paid.",
+    title: "Sensory Getaways is the operating partner, <span>measured and paid for one job.</span>",
+    lead: "Each estate is a single asset in its own limited liability partnership (LLP). Sensory Getaways is its operating partner, day to day, under contract to that LLP. This page sets out what it does, how it is measured and how it is paid.",
     blocks,
   };
   return <Mount html={TXT(P)} light />;
@@ -687,7 +688,7 @@ export function SiteChapter({ path, param }: { path: string; param: string }) {
        estate with units still to offer is "updates"; a fully subscribed or funded one is "waitlist"; an
        open one is "pack". */
     const pn = esc(name.replace(/<[^>]+>/g, ""));
-    const intent: "pack" | "waitlist" | "updates" = R.stance.kind !== "waitlist" ? "pack" : v.lifecycle === "forming" && v.offering.available > 0 ? "updates" : "waitlist";
+    const intent: "pack" | "waitlist" | "updates" = v.lifecycle === "preview" ? "updates" : R.stance.kind !== "waitlist" ? "pack" : v.lifecycle === "forming" && v.offering.available > 0 ? "updates" : "waitlist";
     const W = {
       pack: {
         h: `Request the ${pn} pack`,
@@ -707,7 +708,7 @@ export function SiteChapter({ path, param }: { path: string; param: string }) {
       },
       updates: {
         h: `Get ${pn} updates`,
-        p: `${pn}&rsquo;s LLP is still forming, so there is nothing to subscribe to yet. Leave your name and email and we will write when it opens to partners.`,
+        p: `${v.lifecycle === "preview" ? `${pn} is in private preview` : `${pn}&rsquo;s LLP is still forming`}, so there is nothing to subscribe to yet. Leave your name and email and we will write when it opens to partners.`,
         about: "project updates", submit: "Get updates",
         ok: `You will hear from us when there is a material update on ${pn}.`,
         err: "We could not record your email. Please try again.",
@@ -727,7 +728,7 @@ export function SiteChapter({ path, param }: { path: string; param: string }) {
   const P: SitePage = {
     key: `${v.key}-${id}`, path, eyebrow: `${esc(name)} · ${esc(c.eyebrow.replace(/^CHAPTER \d+ · /, ""))}`,
     /* Card #46 (GC-18): a forming estate is not "fully subscribed"; it says what the form is for. */
-    ...(id === "enquire" && v.lifecycle === "forming" && v.offering.available > 0 && read(v).stance.kind === "waitlist"
+    ...(id === "enquire" && (v.lifecycle === "preview" || (v.lifecycle === "forming" && v.offering.available > 0 && read(v).stance.kind === "waitlist"))
       ? { title: `Get ${esc(name.replace(/<[^>]+>/g, ""))} updates`, lead: "This records your interest. Nothing is offered yet, and nothing is held or paid." }
       : { title: esc(plain(c.title)), lead: esc(plain(c.lead)) }),
     film: E ? [E.pal, E.enquireHour || 18] : undefined, img: E?.media?.enquire, blocks,

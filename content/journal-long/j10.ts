@@ -276,7 +276,7 @@ export const BODY: readonly Block[] = [
   { t: "graphic", g: { kind: "triad" },
     caption: "The three parties to an estate, each with one job and one way of being paid." },
   { t: "p", x:
-    "The partners own the estate, exclusively, through its LLP. Sensory Getaways runs it, under " +
+    "The partners own the estate, exclusively, through its LLP. Sensory Getaways is the operating partner, under " +
     "a contract measured against a Service Level Agreement. NAVINA Structures Pvt Ltd forms each " +
     "LLP and governs it as Getaway Collective, its brand." },
   { t: "p", x:
@@ -324,7 +324,7 @@ export const BODY: readonly Block[] = [
   { t: "graphic", g: { kind: "compare", head: ["Co-owning with friends", "A unit in an estate's LLP"], rows: [
       ["A decision", "Needs every co-owner, unanimously", "Is a vote, weighted by holding"],
       ["Someone who buys in", "Is free of the friends' side agreement", "Takes the position subject to the LLP agreement"],
-      ["Who runs the house", "Whichever friend has the time", "Sensory Getaways, under contract"],
+      ["Who runs the house", "Whichever friend has the time", "Sensory Getaways, operating partner, under contract"],
       ["Who gets the long weekend", "Whoever asked first, or argued hardest", "Whoever has used the fewest nights that year"],
       ["If it goes wrong", "Exposure without limit", "Exposure limited to what was contributed"],
     ] },

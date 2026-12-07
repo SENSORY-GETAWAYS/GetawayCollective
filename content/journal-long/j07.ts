@@ -145,7 +145,7 @@ export const BODY: readonly Block[] = [
   ] }, caption: "A timeshare sells time; a position is a share of the thing that earns." },
   { t: "graphic", g: { kind: "compare", head: ["A holiday home of your own", "An LLP position"], rows: [
     ["Nights a year", "As many as you like", "One for each 1% held"],
-    ["Who runs it", "You, or someone you hire and manage", "Sensory Getaways, under contract"],
+    ["Who runs it", "You, or someone you hire and manage", "Sensory Getaways, operating partner, under contract"],
     ["Empty weeks", "Cost you and earn nothing", "Are let, and the revenue is shared"],
     ["How you leave", "Sell the whole house", "Offer units on the partners' noticeboard"],
   ] }, caption: "A house of your own gives more nights; a position gives a share of an estate that earns." },
@@ -164,7 +164,7 @@ export const BODY: readonly Block[] = [
   { t: "graphic", g: { kind: "compare", head: ["Co-owning with friends", "An LLP position"], rows: [
     ["Who decides dates", "Whoever asks first, or argues best", "Fewest nights used this year goes first"],
     ["Who decides money", "Everyone, unanimously", "A vote, weighted by holding"],
-    ["Who runs the place", "Whichever friend has time", "Sensory Getaways, under contract"],
+    ["Who runs the place", "Whichever friend has time", "Sensory Getaways, operating partner, under contract"],
     ["If a friend wants out", "A difficult conversation", "Units offered on the noticeboard"],
   ] }, caption: "Friends sharing a house share its arguments too; a partnership writes the rules first." },
   { t: "p", x:

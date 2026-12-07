@@ -203,10 +203,11 @@ export function FIN(E: SiteEstate, R: Reading) {
   const v = R.vehicle, o = v.offering, k = E.key;
   const full = o.available <= 0;
   let h = `<section class="fin" id="${k}-capital"><span class="eb">Capital</span>` +
-    `<h2 class="h2">${o.units} units offered. <span>${full ? "All held." : `${o.available} available.`}</span></h2>` +
+    `<h2 class="h2">${o.units} units offered. <span>${full ? "All held." : v.lifecycle === "preview" ? "Not yet open." : `${o.available} available.`}</span></h2>` +
     `<p class="para fin-lead">${heldBy(v).label === "Held by" ? `${esc(v.registeredName)} holds ${E.name}.` : `${E.name} is to be held by ${esc(v.registeredName)}, which is not yet incorporated.`} ` +
     (v.stack.uses ? `${rupees(v.stack.projectTotal - v.stack.land)} in cash builds it; with the land, ${rupees(v.stack.projectTotal)} in all. ` : "") +
-    `The offering letter governs every figure below.</p>`;
+    `The offering letter governs every figure below.</p>` +
+    (v.lifecycle === "preview" && !v.llpin ? `<p class="para">The LLP will be formed once all investment commitments are received.</p>` : "");
   /* The capital, drawn: what the estate is spent on beside where the money
      comes from, every unit and who holds it, the waterfall on this
      vehicle's own stages, and a position built from its own unit price. */
@@ -280,11 +281,14 @@ export function PROP(E: SiteEstate, R: Reading | undefined, faq: string) {
   /* A fully subscribed estate takes a waitlist whether or not its page
      carries its own waitlist section; the enquiry page always does. */
   const onWaitlist = !complete && !!R && R.stance.kind === "waitlist";
+  /* A preview estate has no pack to send yet: it offers updates. */
+  const preview = !complete && !!R && R.vehicle.lifecycle === "preview";
   const cta = complete ? ["View the open estate", "/collection", "Other estates"]
     : onWaitlist ? ["Join the waitlist", waitlist ? "#waitlist" : ask, "Join the waitlist"]
     : waitlist ? ["Join the waitlist", "#waitlist", "Join the waitlist"]
     /* 15 Oct 2026 (audit GC-07): review the offering first; reserving waits at its foot. */
     : open ? ["Review the offering", `/collection/${E.slug}/investment`, "Review the offering"]
+    : preview ? ["Get updates", ask, "Get updates"]
     : R ? ["Get the offering pack", `${ask}?about=pack`, "Get the offering pack"] : ["Ask about this estate", ask, "Ask about this estate"];
   const layer = (id: string, label: string, body: string) =>
     `<div class="layer" id="${id}" data-layer="${label}">${body}</div>`;
@@ -426,9 +430,9 @@ export function PROP(E: SiteEstate, R: Reading | undefined, faq: string) {
       `<div class="row-btns"><a class="btn lead" href="/collection">Explore the collection ${NE}</a><a class="btn gray" href="/contact?estate=${E.slug}&about=estate">Ask about ${esc(plain)}</a></div></div></section>`
     : waitlist ? WAIT(E, R)
     : `<section class="mk" id="${k}-enquire">${E.media?.enquire ? plate(E.media.enquire) : film(E.pal, E.enquireHour || 18)}<div class="cap"><span class="eb">Take the next step</span>` +
-      `<h2 class="h2">Make ${E.name} <span>yours.</span></h2><p class="para dim">${onWaitlist ? "Join the waitlist" : R ? "Request the offering pack" : "Ask about this estate"}, or write to Investor Relations at ` +
+      `<h2 class="h2">Make ${E.name} <span>yours.</span></h2><p class="para dim">${onWaitlist ? "Join the waitlist" : preview ? "Get updates" : R ? "Request the offering pack" : "Ask about this estate"}, or write to Investor Relations at ` +
       '<span class="mono sel">ir@getawaycollective.co</span>. Capital is at risk: read the <a class="tx-u" href="/legal/risk-disclosure">Risk Factors</a> before committing.</p>' +
-      `<div class="row-btns"><a class="btn lead" href="${onWaitlist || !R ? ask : `${ask}?about=pack`}">${onWaitlist ? "Join the waitlist" : R ? "Request the offering pack" : "Ask about this estate"} ${NE}</a><a class="btn gray" href="/collection">Other estates</a></div></div></section>`;
+      `<div class="row-btns"><a class="btn lead" href="${onWaitlist || preview || !R ? ask : `${ask}?about=pack`}">${onWaitlist ? "Join the waitlist" : preview ? "Get updates" : R ? "Request the offering pack" : "Ask about this estate"} ${NE}</a><a class="btn gray" href="/collection">Other estates</a></div></div></section>`;
 
   const bar = `<nav class="ebar" aria-label="${esc(plain)}, on this page"><div class="ebar-in"><b class="ebar-n">${E.name}</b>` +
     `<ol class="ebar-l">${LAYERS.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join("")}</ol>` +
@@ -443,27 +447,21 @@ export function PROP(E: SiteEstate, R: Reading | undefined, faq: string) {
     layer("next-step", "Next step", nx) + "</div>";
 }
 
-/* ── the holding deposit: stated in full before the button, paid online,
-   everything after it offline (founder ruling, 24 Sep 2026) ── */
+/* ── the holding deposit: stated in full, paid by bank transfer. No card or
+   online checkout (founder, 7 Dec 2026). The page takes no money and
+   publishes no account number. ── */
 export function DEPOSIT(d: NonNullable<Block["deposit"]>) {
-  const units = Array.from({ length: Math.max(1, d.available) }, (_, i) => i + 1);
-  return `<form class="tx-form dep" id="hold" novalidate data-form data-to="deposit" data-vehicle="${d.vehicle}" data-theme-hex="${INK.ink}">` +
+  return `<div class="tx-form dep" id="hold">` +
     `<div class="dep-terms"><div><span class="eb">Holding deposit</span><b>${d.amount}</b><span>Flat, whatever size you take</span></div>` +
     /* A partnership that is not yet incorporated does not own anything yet, and the line says so. */
     /* 15 Oct 2026, founder: always to the holding company that forms the LLP,
        held as a fiduciary until the partnership's members are admitted. */
-    `<ul><li>Paid online to NAVINA Structures, the holding company that forms <b>${esc(d.payee)}</b>${d.incorporated === false ? " (not yet incorporated)" : ""}, which holds it as a fiduciary until the partnership admits its partners.</li>` +
+    `<ul><li>Paid by bank transfer (NEFT, RTGS or wire) into the designated escrow account. Cards, UPI and online checkout are not accepted.</li>` +
+    `<li>NAVINA Structures, the holding company that forms <b>${esc(d.payee)}</b>${d.incorporated === false ? " (not yet incorporated)" : ""}, holds it as a fiduciary until the partnership admits its partners.</li>` +
     "<li>Refundable in full until the Vehicle Agreement is signed.</li>" +
     "<li>It holds your position; it buys nothing and makes nobody a partner.</li>" +
     `<li>Identity checks, the balance at ${d.unitPrice} a unit and the Agreement all complete offline, with Investor Relations.</li></ul></div>` +
-    `<label class="fld" for="dep-u"><span>Units you intend to take</span><select id="dep-u" name="units">${units.map((u) => `<option value="${u}">${u} unit${u === 1 ? "" : "s"}</option>`).join("")}</select></label>` + [
-    ["n", "Name", "name", "text", "name"], ["e", "Email", "email", "email", "email"], ["p", "Mobile", "phone", "tel", "tel"],
-    ].map(([k, label, name, type, ac]) => `<label class="fld" for="dep-${k}"><span>${label}</span><input id="dep-${k}" name="${name}" type="${type}" autocomplete="${ac}" required aria-describedby="dep-${k}-err"><span class="fld-err" id="dep-${k}-err" hidden></span></label>`).join("") +
-    '<label class="fld" for="dep-c"><span>City <em class="fld-opt">optional</em></span><input id="dep-c" name="city" type="text" autocomplete="address-level2"></label>' +
-    '<label class="ack"><input type="checkbox" name="acknowledged" required> <span>I have read the <a class="tx-u" href="/legal/risk-disclosure">Risk Factors</a> and the <a class="tx-u" href="/legal/terms">Terms</a>. Capital is at risk.</span></label>' +
-    `<div><button class="btn lead" type="submit">Pay the ${d.amount} deposit ${NE}</button></div>` +
-    '<p class="tx-ok" role="status" tabindex="-1" hidden></p><p class="tx-err" role="alert" hidden></p>' +
-    '<p class="tx-src">Payments are taken by Razorpay. Card, UPI and netbanking details never reach this site.</p></form>';
+    '<p class="tx-src">Account details are not published here. Ask Investor Relations at ir@getawaycollective.co and send nothing until you have them in writing. <a class="tx-u" href="/legal/risk-disclosure">Risk Factors</a>. Capital is at risk.</p></div>';
 }
 
 export function faqHTML(list: readonly (readonly string[])[], t: Readonly<Record<string, string>> = {}) {

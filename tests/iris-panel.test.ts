@@ -98,7 +98,7 @@ describe("an answer says what the site says", () => {
     for (const e of COLLECTION) {
       const v = vehicleOf(e.vehicleKey);
       const status = v ? read(v).status : "";
-      const word = e.funding === "complete" ? "funded" : status === "RAISING" ? "open now" : status === "FULLY SUBSCRIBED" ? "waitlist" : "pipeline";
+      const word = e.funding === "complete" ? "funded" : status === "RAISING" ? "open now" : status === "FULLY SUBSCRIBED" ? "waitlist" : status === "PRIVATE PREVIEW" ? "private preview" : "pipeline";
       expect(sentenceOf(plain(e.name)), `${e.name}: ${word}`).toContain(word);
     }
   });

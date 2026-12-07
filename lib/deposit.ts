@@ -30,6 +30,17 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { vehicleBySlug, stanceFor, type Vehicle } from "../constants/vehicles";
 
+/**
+ * CARD CHECKOUT IS OFF (founder, 7 Dec 2026, register item 27).
+ *
+ * No card, UPI or netbanking checkout for equity or holding deposits. A
+ * deposit is paid by bank transfer into the designated escrow account and
+ * reconciled by hand. A constant, not an environment variable: setting the
+ * Razorpay keys must not turn it back on. Verification and the webhook remain,
+ * so a payment already made can still be recorded.
+ */
+export const CARD_CHECKOUT_ENABLED: boolean = false;
+
 export const DepositRequest = z.object({
   vehicle: z.string().trim().min(1).max(64),
   units: z.number().int().min(1).max(20),
@@ -94,6 +105,7 @@ function safeEqual(a: string, b: string): boolean {
 
 /** Create the order at Razorpay. The amount is the register's, never the caller's. */
 export async function createOrder(keys: RazorpayKeys, opts: { amountPaise: number; receipt: string; notes: Record<string, string> }) {
+  if (!CARD_CHECKOUT_ENABLED) return null;
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: {

@@ -231,7 +231,7 @@ export function SiteFooter() {
           <div className="triad">
             <span><b>Getaway Collective</b> is a brand of NAVINA Structures Pvt Ltd.</span>
             <span>Each estate is held in <b>its own LLP</b>, owned by its partners.</span>
-            <span><b>Sensory Getaways</b> runs the estates under contract.</span>
+            <span><b>Sensory Getaways</b> is the operating partner.</span>
           </div>
           {/* Copy review R1, 20 Oct 2026: the one risk line, once per page, in place of every repetition. */}
           <p className="foot-risk">Investing involves risk. Please read the <Link href="/legal/risk-disclosure">risk disclosure</Link> before you decide.</p>

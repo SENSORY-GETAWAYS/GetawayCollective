@@ -64,10 +64,8 @@ export const SITE = {
   jurisdiction: "Padubidri, Karnataka",
   coords: "13.117416°N · 74.765988°E",
   keys: 12,
-  /* C-04. Founder ruling, 15 Oct 2026: the site is 4.4 acres, as the
-     spatial ledger's land profile states. (1.42 came from the site dossier;
-     .3 from the intake sheet and the genesis registry row.) */
-  landArea: "4.4 acres · dual frontage",
+  /* C-04. Founder, 7 Dec 2026: the site is 29 cents (0.29 acre). */
+  landArea: "0.29 acre (29 cents) · dual frontage",
   lifecycle: "Pre-construction",
   commitments: "CRZ compliant · Blue Flag adjacent · modular assembly",
   /* Two waters: Arabian Sea west, Shambhavi Estuary east. */
@@ -85,14 +83,13 @@ export const SITE = {
 export const STACK = {
   land: 30000000_0000n,         // ₹3.00 Cr — equity
   formation: 10000000_0000n,    // ₹1.00 Cr — equity
-  /* Founder, 4 Oct 2026: a ₹6.00 Cr cap, ₹5.50 Cr the planned draw and
-     ₹0.50 Cr a buffer in case it is required. */
-  debt: 60000000_0000n,         // ₹6.00 Cr — the facility, drawn during construction only
+  /* Founder, 7 Dec 2026: ₹5.50 Cr, all of it the planned draw. */
+  debt: 55000000_0000n,         // ₹5.50 Cr — the facility, drawn during construction only
   draw: 55000000_0000n,         // ₹5.50 Cr — the planned draw
 } as const;
 
 export const EQUITY = STACK.land + STACK.formation;          // ₹4.00 Cr
-export const PROJECT = EQUITY + STACK.debt;                  // ₹10.00 Cr
+export const PROJECT = EQUITY + STACK.debt;                  // ₹9.50 Cr
 
 /* ── The minimum unit, and the ladder built from it ───────────────── */
 /*
@@ -288,7 +285,7 @@ export const WATERFALL_SLOWSPACE = [
   { k: "4 · Sinking Fund", bps: 250, cls: "less",
     note: "CapEx reserve. Funds replacement before failure." },
   { k: "5 · Debt Service", bps: bpsOf(DEBT_SERVICE), cls: "senior",
-    note: "₹6.0 Cr facility, ₹5.5 Cr the planned draw. THE SENIOR CLAIM — the dossier folded this inside the investor share." },
+    note: "₹5.5 Cr facility, applied for, not yet sanctioned. THE SENIOR CLAIM — the dossier folded this inside the investor share." },
   { k: "6 · To Partners", bps: bpsOf(PARTNER_DISTRIBUTION), cls: "out",
     note: "No preferred return, no catch-up, no carry. Blocked if the reserve would fall below its floor." },
 ];
@@ -431,7 +428,7 @@ export const GOVERNANCE = [
   { k: "Basis of voting", v: "Contribution-weighted. A 10% partner casts 10%." },
   { k: "Ordinary resolution", v: "More than 50% of contribution present" },
   { k: "Special resolution", v: "At least 76% of total contribution" },
-  { k: "Reserved matters", v: "Disposing of the land, or borrowing beyond ₹6.0 Cr" },
+  { k: "Reserved matters", v: "Disposing of the land, or borrowing beyond ₹5.5 Cr" },
   { k: "Lock-in", v: UNIT.lockIn },
   { k: "Transfer", v: "Internal register first; external buyer needs consent" },
 ];
@@ -485,7 +482,7 @@ export const RISKS_SLOWSPACE: readonly DisclosureItem[] = [
         "Development projects may be subject to delays, cost increases or programme revisions " +
         "that affect the timing of operations."],
     facts: [
-      { k: "Construction finance", v: inr(STACK.debt) + " senior facility, " + inr(STACK.draw) + " the planned draw" },
+      { k: "Construction finance", v: inr(STACK.debt) + " senior facility, applied for, not sanctioned" },
       { k: "Moratorium", v: "Interest-only during months 1\u201318" },
     ],
   },
@@ -571,7 +568,7 @@ export const ACKNOWLEDGEMENT = {
 
 /** Read from the vehicle record. Never retyped into the prose above. */
 export const RISK_TERMS: Record<string, string> = {
-  debt: inr(STACK.debt) + " facility \u00b7 " + inr(STACK.draw) + " the planned draw \u00b7 drawn during construction only",
+  debt: inr(STACK.debt) + " facility, applied for, not sanctioned \u00b7 drawn during construction only",
   moratorium: "Interest-only for months 1\u201318",
   lockIn: UNIT.lockIn,
   occupancy: (OPERATING.occupancy / 100).toFixed(0) + "% blended occupancy assumed \u00b7 " +

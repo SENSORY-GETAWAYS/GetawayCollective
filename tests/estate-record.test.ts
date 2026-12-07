@@ -54,7 +54,7 @@ describe("where an estate stands, said once and without contradiction", () => {
     for (const v of VEHICLES) {
       const R = read(v), o = v.offering;
       const want = fundingComplete(v.slug) ? "View progress"
-        : v.lifecycle === "forming" ? "Get updates"
+        : v.lifecycle === "forming" || v.lifecycle === "preview" ? "Get updates"
         : publishable(v).ok && o.available > 0 && v.lifecycle === "raising" ? "Review the offering"
         : o.available <= 0 && o.subscribed > 0 && stanceFor(v).kind === "waitlist" ? "Join the waitlist"
         : "View progress";

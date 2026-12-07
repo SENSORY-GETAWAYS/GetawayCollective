@@ -108,7 +108,7 @@ export const OFFICE_PAGES: Record<string, Entry> = {
         { label: "Project", value: inr(PROJECT), money: true, sub: `${LLP.name}` },
         { label: "Equity layer", value: inr(EQUITY), money: true,
           sub: `${SUBSCRIBED_UNITS} of ${UNITS_IN_VEHICLE} units subscribed` },
-        { label: "Facility", value: inr(STACK.debt), money: true, sub: inr(STACK.draw) + " planned draw · construction only" },
+        { label: "Facility", value: inr(STACK.debt), money: true, sub: "applied for, not sanctioned · construction only" },
         { label: "Debt cover", value: DSCR.toFixed(2) + "×", sub: "derived, never asserted", conf: "INFERRED" },
       ] },
       { kind: "links", items: [
@@ -178,7 +178,7 @@ export const OFFICE_PAGES: Record<string, Entry> = {
   "/capital/offerings": {
     title: "Offerings",
     eyebrow: "Office · capital formation",
-    lead: "One offering is open. Its ladder, subscription state and terms, from the vehicle record.",
+    lead: "No offering is open. Each ladder, subscription state and terms, from the vehicle record.",
     disclosure: d(
       "The offering's existence and headline terms are public on the collection.",
       "Full terms and the disclosure document at accreditation.",
@@ -968,7 +968,7 @@ export const OFFICE_PAGES: Record<string, Entry> = {
       "Nothing — partner business.",
       "Nothing at KYC.",
       "Partners vote here through the console from the first opened resolution.",
-      "Reserved matters (land disposal, borrowing beyond ₹6 Cr) can ONLY happen through this register.",
+      "Reserved matters (land disposal, borrowing beyond ₹5.5 Cr) can ONLY happen through this register.",
     ),
     sections: isPDB(llpin) ? [
       { kind: "empty", what: "No resolutions",

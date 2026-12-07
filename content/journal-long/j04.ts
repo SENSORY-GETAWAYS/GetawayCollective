@@ -35,7 +35,7 @@ export const BODY: readonly Block[] = [
     "payment order, and from nothing else. The rule is entrenched: changing it takes every " +
     "partner." },
   { t: "graphic", g: { kind: "triad" },
-    caption: "Three parties, three roles: the partners own, NAVINA governs, Sensory Getaways runs the estate." },
+    caption: "Three parties, three roles: the partners own, NAVINA governs, Sensory Getaways is the operating partner." },
 
   { t: "h", x: "Three parties, each with one job" },
   { t: "p", x:
@@ -46,8 +46,8 @@ export const BODY: readonly Block[] = [
     "and applies the rules each LLP agreement sets out, and reports to partners. It holds " +
     "the holding deposit as a fiduciary until partners are admitted." },
   { t: "p", x:
-    "Sensory Getaways runs the estates, under its house brands, SlowSpace and ESKAPE. It is the " +
-    "operating partner, paid at stage one and measured on Service Level." },
+    "Sensory Getaways is the operating partner, with its house brands SlowSpace and ESKAPE. It is " +
+    " paid at stage one and measured on Service Level." },
   { t: "p", x:
     "Each party is paid in its own way, from its own place in the payment order. The operating " +
     "partner at stage one, NAVINA at stage two, and the partners at stage six. Nobody is paid " +

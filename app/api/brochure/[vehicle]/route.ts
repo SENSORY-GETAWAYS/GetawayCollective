@@ -29,7 +29,7 @@
  */
 
 import {
-  publishable, waterfallState, VEHICLES, BUILD_LABEL, TENURE_LABEL,
+  publishable, waterfallState, VEHICLES, BUILD_LABEL, TENURE_LABEL, poolText, LIFECYCLE_LABEL
 } from "@/constants/vehicles";
 import { estateOf } from "@/constants/spatial";
 import { publicName } from "@/app/_assemblies/site/registry";
@@ -69,7 +69,7 @@ export async function GET(
         ${row("Equity layer", inr(v.offering.totalEquity))}
         ${row("Facility", inr(v.stack.facility))}
         ${row("Unit", inr(v.offering.unitPrice))}
-        ${row("Available", `${v.offering.available} of ${v.offering.units}`)}
+        ${row("Available", v.lifecycle === "preview" ? "Not open to subscribe" : `${v.offering.available} of ${v.offering.units}`)}
         ${row("Minimum", `${v.ladder.minimumInvestmentBps / 100}% in ${v.ladder.stepBps / 100}% steps`)}
         ${row("Lock-in", v.offering.lockIn)}
         ${wf.state === "complete"
@@ -123,7 +123,7 @@ export async function GET(
   ${row("Keys", String(v.keys))}
   ${est ? row("Climate pack", est.pack) : ""}
   ${est ? row("Ecology", est.ecology) : ""}
-  ${est ? row("Landscape held", est.landscapePreserved) : ""}
+  ${est?.landscapePreserved ? row("Landscape held", est.landscapePreserved) : ""}
   ${row("Build stage", BUILD_LABEL[v.buildStage])}
   ${v.tenure ? row("Tenure", TENURE_LABEL[v.tenure]) : ""}
 </table>
@@ -133,13 +133,13 @@ export async function GET(
   ${row("Registered name", v.registeredName)}
   ${row("LLPIN", v.llpin ?? "Not yet incorporated")}
   ${row("Registrar", v.registrar)}
-  ${row("State", v.lifecycle)}
+  ${row("State", LIFECYCLE_LABEL[v.lifecycle])}
   ${v.governance
     ? row("Ordinary resolution", `More than ${v.governance.ordinaryBps / 100}%. A tie is not approval.`)
     : row("Governance", "Not yet set for this vehicle")}
   ${v.entitlement
-    ? row("Entitlement", `${v.entitlement.nightPoolMin}–${v.entitlement.nightPoolMax} nights a year across the vehicle, from ${v.entitlement.begins}`)
-    : row("Entitlement", "Not yet set for this vehicle")}
+    ? row("Entitlement", `${poolText(v.entitlement)} nights a year across the vehicle, from ${v.entitlement.begins}`)
+    : row("Entitlement", "One night a year for each 1% of investment, from handover")}
 </table>
 
 ${figures}

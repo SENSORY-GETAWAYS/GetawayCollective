@@ -17,7 +17,7 @@ describe("where a sign-in lands", () => {
     expect(landingFor(who({}), "coorg-coffee-creek")).toBe("/collection/coorg-coffee-creek"));
   it("falls back to the collection when nothing is raising", () => expect(landingFor(who({}), null)).toBe("/collection"));
   it("asks a visitor who is not signed in to sign in", () => expect(landingFor(who({ identified: false }), "x")).toBe("/sign-in"));
-  it("reads the estate raising now from the register", () => expect(raisingSlug()).toBe("coorg-coffee-creek"));
+  it("reads no estate as raising while none is open", () => expect(raisingSlug()).toBeNull());
 });
 
 describe("the site bar", () => {

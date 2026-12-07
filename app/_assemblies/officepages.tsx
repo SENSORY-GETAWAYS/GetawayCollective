@@ -171,9 +171,9 @@ function OfficeWorkspace({ path, params }: OfficeProps) {
                 <Link key={x.key} href={officeHref(x.slug)} className="row">
                   <span><b>{x.propertyName}</b><small>{x.registeredName}</small></span>
                   <span>{LIFECYCLE_LABEL[x.lifecycle]}<small>{BUILD_LABEL[x.buildStage]}</small></span>
-                  <span>{x.offering.subscribed} of {x.offering.units} subscribed<small>{st.kind === "open" ? `${st.unitsAvailable} available` : x.lifecycle === "forming" ? "Pipeline" : "Waitlist open"}</small></span>
+                  <span>{x.offering.subscribed} of {x.offering.units} subscribed<small>{st.kind === "open" ? `${st.unitsAvailable} available` : x.lifecycle === "forming" ? "Pipeline" : x.lifecycle === "preview" ? "Not open" : "Waitlist open"}</small></span>
                   <span className={items.length ? "warn" : ""}>{items.length ? `${items.length} open` : "None"}<small>{items.filter((c) => c.severity === "blocking").length} blocking</small></span>
-                  <span className="next">{x.lifecycle === "forming" ? "Pipeline · not yet open" : st.kind === "open" ? "Taking deposits" : "Keep the waitlist"} →</span>
+                  <span className="next">{x.lifecycle === "forming" ? "Pipeline · not yet open" : x.lifecycle === "preview" ? "In preparation" : st.kind === "open" ? "Taking deposits" : "Keep the waitlist"} →</span>
                 </Link>
               );
             })}

@@ -100,7 +100,7 @@ export const BODY: readonly Block[] = [
 
   { t: "h", x: "NAVINA holds it, as a fiduciary" },
   { t: "p", x:
-    "You pay the deposit to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. " +
+    "You pay the deposit by bank transfer into escrow, to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. " +
     "NAVINA holds it as a fiduciary until the partnership is formed and its partners are " +
     "admitted. Your receipt names the payee, so you can see where the money went." },
   { t: "p", x:
@@ -132,11 +132,11 @@ export const BODY: readonly Block[] = [
     ["NAVINA Structures Pvt Ltd", "Holds the deposit as fiduciary and issues your receipt"],
     ["The estate's LLP", "Formed by NAVINA; receives your capital at settlement"],
     ["The register", "Records your position once the balance is settled"],
-    ["Sensory Getaways", "Runs the estate; your nights begin at handover"],
+    ["Sensory Getaways", "Operating partner; your nights begin at handover"],
   ] }, caption: "Who does what with your money, from the deposit to the estate." },
   { t: "p", x:
     "Each party in that ladder has one role. You decide. NAVINA holds and forms. The LLP owns. " +
-    "The register records. Sensory Getaways runs the estate. Keeping the roles separate makes " +
+    "The register records. Sensory Getaways is the operating partner. Keeping the roles separate makes " +
     "each one easy to check." },
   { t: "p", x:
     "The same clarity applies to how NAVINA itself is paid. Its pay comes from one disclosed " +
@@ -308,7 +308,7 @@ export const BODY: readonly Block[] = [
     "them close to allotment. Either way suits the process." },
   { t: "p", x:
     "After allotment, the estate moves towards handover. From handover, your nights begin: one " +
-    "night a year for each 1% you hold. Sensory Getaways runs the estate, under the house brands " +
+    "night a year for each 1% you hold. Sensory Getaways is the operating partner, with the house brands " +
     "SlowSpace and ESKAPE." },
   { t: "p", x:
     "Nights follow your share directly. Hold 5%, as an illustration, and you hold five nights a " +

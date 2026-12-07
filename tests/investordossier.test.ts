@@ -34,7 +34,7 @@ describe("investor dossier", () => {
     expect(modelledYield(creek)).toBeNull();
     const fin = JSON.stringify(dossierFor(creek, "financials")!);
     expect(fin).toContain("order of payment");
-    expect(fin).toContain("Applied for, not sanctioned");
+    expect(fin).toContain("Applied for — not yet sanctioned");
     expect(fin).not.toContain("Modelled yield");
     expect(fin).not.toContain("Average daily rate");
     expect(fin).not.toMatch(/₹12,000/);

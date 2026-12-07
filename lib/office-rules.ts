@@ -173,6 +173,7 @@ export function kycRefusal(b: { kycState: KycState; stages: Record<string, KycSt
  * (deployed? stabilised?), so they map to nothing and the Office chooses.
  */
 export function suggestedVehicleState(lifecycle: string): (typeof VEHICLE_STATES)[number] | null {
+  if (lifecycle === "preview") return "forming";
   return lifecycle === "forming" || lifecycle === "raising" || lifecycle === "dissolved" ? lifecycle : null;
 }
 

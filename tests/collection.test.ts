@@ -188,7 +188,8 @@ describe("the estates", () => {
     /* The estates build over several levels, so site minus envelope is
        not the landscape figure. An earlier version computed it that way
        and reported four false breaches. */
-    for (const e of ESTATES) expect(e.landscapePreserved).toBeTruthy();
+    /* R-44: Confluence claims no preserved share; every other estate does. */
+    for (const e of ESTATES) expect(Boolean(e.landscapePreserved), e.id).toBe(e.id !== "confluence");
   });
 
   it("reports only breaches that compare two stated numbers", () => {

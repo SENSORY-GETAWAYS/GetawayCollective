@@ -17,7 +17,7 @@
 import {
   BUILD_LABEL, LIFECYCLE_LABEL, TENURE_LABEL, WATERFALL_STAGES,
   publishable, stanceFor, waterfallState,
-  type Vehicle,
+  type Vehicle, poolText
 } from "../../constants/vehicles";
 import { plainTerms } from "../../lib/plain";
 
@@ -99,17 +99,17 @@ export function dossierFor(v: Vehicle, key: DossierKey): Dossier | null {
       return {
         title: `${v.propertyName}: ${v.keys} keys, ${v.landArea}.`,
         lead:
-          `${v.registeredName} is raising ${inr(o.offered)} in ${o.units} units of ${inr(o.unitPrice)} ` +
-          `toward a ${inr(s.equityLayer)} equity layer. The sponsor holds the other ${inr(o.promoter)}. ` +
-          `Nothing has been built: the vehicle is ${v.lifecycle} and the property is ${BUILD_LABEL[v.buildStage].toLowerCase()}.`,
+          `${v.registeredName} ${v.lifecycle === "preview" ? "is preparing to offer" : "is raising"} ${inr(o.offered)} in ${o.units} units of ${inr(o.unitPrice)} ` +
+          `toward a ${inr(s.equityLayer)} equity layer. ${o.promoterPrivate ? "" : `The sponsor holds the other ${inr(o.promoter)}. `}` +
+          `Nothing has been built: the vehicle is ${v.lifecycle === "preview" ? "in private preview" : v.lifecycle} and the property is ${BUILD_LABEL[v.buildStage].toLowerCase()}.`,
         sections: [
           {
             heading: "The offering",
             rows: [
               { label: "Status", value: LIFECYCLE_LABEL[v.lifecycle], basis: stanceFor(v).kind === "open" ? "Units remain; capital may be committed." : stanceFor(v).kind === "waitlist" ? (stanceFor(v) as { because: string }).because : "Not open." },
               { label: "Offered to partners", value: inr(o.offered), basis: `${o.units} units × ${inr(o.unitPrice)} · ${SOURCE}` },
-              { label: "Units available", value: o.available === 0 ? `None · ${o.subscribed} of ${o.units} subscribed` : `${o.available} of ${o.units}`, basis: `${o.subscribed} subscribed · ${SOURCE}` },
-              { label: "Sponsor stake", value: inr(o.promoter), basis: "Offered + sponsor = whole equity layer" },
+              { label: "Units available", value: v.lifecycle === "preview" ? "None open to subscribe" : o.available === 0 ? `None · ${o.subscribed} of ${o.units} subscribed` : `${o.available} of ${o.units}`, basis: `${o.subscribed} subscribed · ${SOURCE}` },
+              ...(o.promoterPrivate ? [] : [{ label: "Sponsor stake", value: inr(o.promoter), basis: "Offered + sponsor = whole equity layer" }]),
               { label: "Deposit", value: o.deposit === null ? NOT_STATED : inr(o.deposit), basis: o.deposit === null ? "No holding deposit is stated for this structure." : "Its purpose and whether it is refundable are not stated in the record" },
             ],
           },
@@ -148,7 +148,7 @@ export function dossierFor(v: Vehicle, key: DossierKey): Dossier | null {
               { label: "Keys", value: String(v.keys), basis: SOURCE },
               { label: "Stage", value: BUILD_LABEL[v.buildStage], basis: "Construction is financed by the facility once the equity raise closes." },
               v.entitlement
-                ? { label: "Night pool", value: `${v.entitlement.nightPoolMin}–${v.entitlement.nightPoolMax} nights`, basis: v.entitlement.begins }
+                ? { label: "Night pool", value: `${poolText(v.entitlement)} nights`, basis: v.entitlement.begins }
                 : { label: "Night pool", value: NOT_STATED, basis: "The vehicle's terms state no nights for a partner." },
             ],
           },
@@ -175,7 +175,7 @@ export function dossierFor(v: Vehicle, key: DossierKey): Dossier | null {
             value: i === all.length - 1 ? "Pro rata by units" : "Paid in full first",
             basis: t.rule,
           }));
-      const loan = s.facilityStatus === "applied-for" ? "Applied for, not sanctioned" : null;
+      const loan = s.facilityStatus === "applied-for" ? "Applied for — not yet sanctioned" : null;
       const stackRows: Row[] = s.uses && s.sources
         ? [
             ...s.uses.map(([label, x]) => ({ label: `Use · ${label}`, value: inr(x), basis: SOURCE })),
@@ -259,7 +259,7 @@ export function dossierFor(v: Vehicle, key: DossierKey): Dossier | null {
               { label: "LLPIN", value: llpin.value, basis: llpin.basis },
               { label: "Incorporated", value: inc.value, basis: inc.basis },
               { label: "Agreement dated", value: agr.value, basis: agr.basis },
-              { label: "Lifecycle", value: v.lifecycle, basis: "The vehicle's own state" },
+              { label: "Lifecycle", value: LIFECYCLE_LABEL[v.lifecycle], basis: "The vehicle's own state" },
             ],
           },
           ...(g
@@ -300,7 +300,7 @@ export function dossierFor(v: Vehicle, key: DossierKey): Dossier | null {
               { label: "Debt before revenue", value: `${inr(s.facility)} facility`, basis: plainTerms(`${s.moratorium}. Covenant: ${s.covenant}.`) },
               { label: "Yield is a forecast", value: y ? pct(y.bps) : NOT_STATED, basis: `FORECAST · ${v.operating.yieldBasis}. No revenue has been observed.` },
               { label: "Your capital is locked", value: o.lockIn, basis: v.governance ? plainTerms(v.governance.transferRule) : NOT_STATED },
-              { label: "Sponsor share of equity", value: pct(Number((o.promoter * 10000n) / o.totalEquity)), basis: `Of the equity layer. Ordinary resolutions need ${v.governance ? pct(v.governance.ordinaryBps) : NOT_STATED}, special ${v.governance ? pct(v.governance.specialBps) : NOT_STATED}.` },
+              ...(o.promoterPrivate ? [] : [{ label: "Sponsor share of equity", value: pct(Number((o.promoter * 10000n) / o.totalEquity)), basis: `Of the equity layer. Ordinary resolutions need ${v.governance ? pct(v.governance.ordinaryBps) : NOT_STATED}, special ${v.governance ? pct(v.governance.specialBps) : NOT_STATED}.` }]),
               { label: "Not audited", value: v.audited ? "Audited" : "Unaudited", basis: "No audited accounts exist for a vehicle that has not yet traded." },
               { label: "Entitlement has no date", value: v.entitlement?.begins ?? NOT_STATED, basis: "When you can first use the property depends on construction." },
             ],

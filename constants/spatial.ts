@@ -134,7 +134,7 @@ export interface Estate {
    */
   readonly buildableEnvelope: number;
   /** Landscape held, as the ledger states it. Never computed here. */
-  readonly landscapePreserved: string;
+  readonly landscapePreserved: string | null;
   readonly keys: number;
   readonly status: DevelopmentStatus;
   /** Why this estate exists in the portfolio, in the ledger's words. */
@@ -185,12 +185,12 @@ export const ESTATES: readonly Estate[] = [
     brand: "SlowSpace",
     region: "Mangaluru–Udupi",
     pack: "PACK_COASTAL_ESTUARY",
-    /* The 16:20 registry changed this from 4.4 to 0.3, while the same
-       workbook's land profile still reads 4.4. Founder ruling, 15 Oct
-       2026: 4.4 acres (C-04). */
-    siteArea: 4.4,
+    /* Founder, 7 Dec 2026: 29 cents (C-04). The ledger's envelope below
+       was drawn for a larger site and no longer fits it. */
+    siteArea: 0.29,
     buildableEnvelope: 2.3,
-    landscapePreserved: "≥65%",
+    /* R-44 (founder, 7 Dec 2026): no preserved share is claimed here. */
+    landscapePreserved: null,
     keys: 12,
     status: "in-progress",
     strategicRole: "Validate coastal deployment and LLP ownership structures",

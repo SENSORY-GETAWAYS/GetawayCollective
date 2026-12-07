@@ -123,7 +123,7 @@ export const IRIS_CORPUS: readonly IrisAnswer[] = [
     answer:
       "Getaway Collective is an investment platform for small retreats in India. Each estate is " +
       "held by its own partnership, and you own units in that partnership. We govern it for the " +
-      "people who own it and hold none of it ourselves. Sensory Getaways runs the estates under contract.",
+      "people who own it and hold none of it ourselves. Sensory Getaways is the operating partner, under contract.",
     source: { label: "How it works", to: "/how-it-works" },
   },
   {
@@ -139,7 +139,7 @@ export const IRIS_CORPUS: readonly IrisAnswer[] = [
     id: "IR-03",
     asks: ["what places", "what is available", "the collection", "properties", "what can i invest in"],
     answer:
-      "Seven estates. Streamside Creek, in Coorg, is open now. Seaside Confluence, on the Udupi coast, " +
+      "Seven estates. Streamside Creek, in Coorg, is in private preview. Seaside Confluence, on the Udupi coast, " +
       "is fully subscribed and takes a waitlist. Solace by SLOWSPACE, near Nandi Hills, and Coffee Fields Forever, " +
       "in Coorg, are funded and in delivery. Nine Hills, Wildwood and Tidal Club are in the pipeline " +
       "and not yet open. The Collection shows each one: its place, its design, who owns it and its capital.",
@@ -183,7 +183,7 @@ export const IRIS_CORPUS: readonly IrisAnswer[] = [
     answer:
       "Three parties, each with its own part. The partners of an estate own it and decide its " +
       "major matters, by equity. Getaway Collective sets each partnership up and governs it for " +
-      "them. Sensory Getaways operates the estates under contract. The Team page names the people.",
+      "them. Sensory Getaways is the operating partner, under contract. The Team page names the people.",
     source: { label: "Team", to: "/team" },
   },
   {

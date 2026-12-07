@@ -106,7 +106,7 @@ import {
 } from "@/constants/property-page";
 import { chapterHref, nextChapter } from "@/constants/property-chapters";
 import {
-  vehicleByKey, vehicleBySlug, publishable, waterfallState, BUILD_LABEL, TENURE_LABEL,
+  vehicleByKey, vehicleBySlug, publishable, waterfallState, BUILD_LABEL, TENURE_LABEL, poolText
 } from "@/constants/vehicles";
 import { estateOf, ARCHITECTURAL_LANGUAGE, type KeyType } from "@/constants/spatial";
 import { UnitPlate, UnitSet, scaleFor } from "./unitplate";
@@ -612,7 +612,7 @@ export function PropertySurface({ slug }: { slug: string }) {
               <span className="t-micro label">Time entitlement</span>
               <p className="t-body">
                 {v.entitlement
-                  ? `${v.entitlement.nightPoolMin}–${v.entitlement.nightPoolMax} nights a year across the vehicle`
+                  ? `${poolText(v.entitlement)} nights a year across the vehicle`
                   : "Not yet set for this vehicle"}
               </p>
             </div>

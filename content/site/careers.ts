@@ -56,7 +56,7 @@ export const ROLES: readonly CareerRole[] = [
     title: "The operating and brand partner",
     stamp: "Operates",
     purpose:
-      "Runs each estate day to day, under contract to its partnership, and carries the brands that bring people to it. It is measured against a Service Level and paid from stage one of the waterfall.",
+      "The operating partner, under contract to each partnership. It is to run each estate day to day once open, and carries the brands that bring people to it. It is measured against a Service Level and paid from stage one of the waterfall.",
     orientation: "Technical operations · administration · on-site delivery · marketing",
     holds: [
       "Operations and partner care: the team on site, and each estate ready for the partners who use it.",

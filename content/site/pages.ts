@@ -27,7 +27,7 @@ export const PAGES: Record<string, SitePage> =  {
     "h": "What we do"
    },
    {
-    "p": "NAVINA forms each LLP, invites its partners, keeps the register and reports to them. Sensory Getaways runs the place. The promoters invest alongside you."
+    "p": "NAVINA forms each LLP, invites its partners, keeps the register and reports to them. Sensory Getaways is the operating partner. The promoters invest alongside you."
    },
    {
     "h": "Why it exists"
@@ -145,7 +145,7 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "Sensory Getaways",
-      "Runs each estate under a Commercial Services Agreement with its LLP. Partners can replace it under the operating agreement."
+      "The operating partner, under a Commercial Services Agreement with each estate's LLP. Partners can replace it under the operating agreement."
      ]
     ]
    },
@@ -966,7 +966,7 @@ export const PAGES: Record<string, SitePage> =  {
    {
     "copy": [
      "Long",
-     "Getaway Collective is an ownership platform for retreats in India, founded by Nikhil Deshpande. It is a brand of NAVINA Structures Pvt Ltd. Each estate is held in its own limited liability partnership (LLP), divided into units. Its partners own it, and vote in proportion to their holding. NAVINA forms and governs each LLP, holds no equity in any of them, and is paid from one disclosed stage of revenue. Its directors, Nikhil Deshpande and Shirisha Avanchi, invest in each estate in their own names, on the same terms as other partners. Sensory Getaways runs the estates under a Commercial Services Agreement. The collection includes Solace in the Nandi Hills corridor, Seaside Confluence on the Udupi coast, and Streamside Creek and Coffee Fields Forever in Kodagu."
+     "Getaway Collective is an ownership platform for retreats in India, founded by Nikhil Deshpande. It is a brand of NAVINA Structures Pvt Ltd. Each estate is held in its own limited liability partnership (LLP), divided into units. Its partners own it, and vote in proportion to their holding. NAVINA forms and governs each LLP, holds no equity in any of them, and is paid from one disclosed stage of revenue. Its directors, Nikhil Deshpande and Shirisha Avanchi, invest in each estate in their own names, on the same terms as other partners. Sensory Getaways is the operating partner, under a Commercial Services Agreement. The collection includes Solace in the Nandi Hills corridor, Seaside Confluence on the Udupi coast, and Streamside Creek and Coffee Fields Forever in Kodagu."
     ]
    },
    {
@@ -1194,7 +1194,7 @@ export const PAGES: Record<string, SitePage> =  {
     "rows": [
      [
       "<b class=\"tx-strong\">What is Getaway Collective?</b>",
-      "Getaway Collective is a platform through which people own retreats in India together. It is a brand of NAVINA Structures Pvt Ltd. Each estate is a single asset in its own limited liability partnership (LLP), owned exclusively by its partners. You buy units in that LLP and become a partner. Your units carry a share of distributions, a vote and nights at the estate from handover. NAVINA forms and governs each LLP and holds no equity in any of them. Sensory Getaways runs the estates."
+      "Getaway Collective is a platform through which people own retreats in India together. It is a brand of NAVINA Structures Pvt Ltd. Each estate is a single asset in its own limited liability partnership (LLP), owned exclusively by its partners. You buy units in that LLP and become a partner. Your units carry a share of distributions, a vote and nights at the estate from handover. NAVINA forms and governs each LLP and holds no equity in any of them. Sensory Getaways is the operating partner."
      ],
      [
       "<b class=\"tx-strong\">Who founded Getaway Collective?</b>",
@@ -1214,11 +1214,11 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "<b class=\"tx-strong\">How do I begin?</b>",
-      "Sign in with an email address. You upload nothing at this stage. Every estate, its drawings and its figures are open to you from there. When you find an estate you want, hold your units online with a holding deposit, refundable in full until you sign. KYC (the identity checks) runs alongside, at your own pace. It is complete before you sign the LLP agreement and your units are allotted. <a class=\"tx-u\" href=\"/how-to-qualify\">The three steps, in full</a>."
+      "Sign in with an email address. You upload nothing at this stage. Every estate, its drawings and its figures are open to you from there. When you find an estate you want, hold your units with a holding deposit paid by bank transfer into escrow, refundable in full until you sign. KYC (the identity checks) runs alongside, at your own pace. It is complete before you sign the LLP agreement and your units are allotted. <a class=\"tx-u\" href=\"/how-to-qualify\">The three steps, in full</a>."
      ],
      [
       "<b class=\"tx-strong\">What is the holding deposit?</b>",
-      "₹1,00,000, the same at every estate, whatever the number of units you intend to take. You pay it online to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. NAVINA holds it as a fiduciary until the partnership admits its partners. It holds your units while you complete the rest with Investor Relations: the identity checks, the balance of the unit price and the Vehicle Agreement. It is refundable in full until that agreement is signed. You become a partner at settlement."
+      "₹1,00,000, the same at every estate, whatever the number of units you intend to take. You pay it by bank transfer into escrow, to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. NAVINA holds it as a fiduciary until the partnership admits its partners. It holds your units while you complete the rest with Investor Relations: the identity checks, the balance of the unit price and the Vehicle Agreement. It is refundable in full until that agreement is signed. You become a partner at settlement."
      ],
      [
       "<b class=\"tx-strong\">Where are the estates?</b>",
@@ -1226,7 +1226,7 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "<b class=\"tx-strong\">Who runs the estates?</b>",
-      "Sensory Getaways, the operating partner. It runs each estate day to day under a Commercial Services Agreement with that estate's LLP. It is measured against agreed Service Levels and paid from stage 1 of the payment order. Its duties run to the partnership, so the partners hold it to the agreement through their votes. At Seaside Confluence, a food partner is being appointed by tender."
+      "Sensory Getaways is the operating partner. It is to run each estate day to day, once open, under a Commercial Services Agreement with that estate's LLP. It is measured against agreed Service Levels and paid from stage 1 of the payment order. Its duties run to the partnership, so the partners hold it to the agreement through their votes. At Seaside Confluence, a food partner is being appointed by tender."
      ],
      [
       "<b class=\"tx-strong\">Who designs the estates?</b>",
@@ -1317,7 +1317,7 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "<b class=\"tx-strong\">Covenant (land)</b>",
-      "The standing promise that at least 65% of every estate's land stays as it is: unbuilt, unpaved and uncleared. Each estate page states its own share."
+      "A standing promise, made estate by estate, that at least 65% of the land stays as it is: unbuilt, unpaved and uncleared. An estate that makes it says so on its own page."
      ],
      [
       "<b class=\"tx-strong\">Covenant (loan)</b>",
@@ -1349,7 +1349,7 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "<b class=\"tx-strong\">Holding deposit</b>",
-      "₹1,00,000, paid online to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. NAVINA holds it as a fiduciary until partners are admitted. It holds your units, is the same at every estate and is refundable in full until the Vehicle Agreement is signed."
+      "₹1,00,000, paid by bank transfer into escrow to NAVINA Structures Pvt Ltd, the company that forms the estate's LLP. NAVINA holds it as a fiduciary until partners are admitted. It holds your units, is the same at every estate and is refundable in full until the Vehicle Agreement is signed."
      ],
      [
       "<b class=\"tx-strong\">Key</b>",
@@ -1385,7 +1385,7 @@ export const PAGES: Record<string, SitePage> =  {
      ],
      [
       "<b class=\"tx-strong\">Operating partner</b>",
-      "Sensory Getaways, which runs every estate day to day under a Commercial Services Agreement with that estate's LLP. It is measured against agreed Service Levels, paid from stage 1 of the payment order and owes its duties to the partnership."
+      "Sensory Getaways, the operating partner, under a Commercial Services Agreement with that estate's LLP. It is measured against agreed Service Levels, paid from stage 1 of the payment order and owes its duties to the partnership."
      ],
      [
       "<b class=\"tx-strong\">Quorum</b>",

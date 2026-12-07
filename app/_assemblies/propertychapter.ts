@@ -114,7 +114,7 @@ export function chapterContent(v: Vehicle, id: ChapterId): ChapterContent {
               label: applied ? "Bank loan, applied for" : "Bank loan", value: inr(s.facility),
               basis: plainTerms(`${applied ? "Applied for. " : ""}${s.facilityLimit ? `A limit of ${inr(s.facilityLimit)}. ` : ""}${s.moratorium}. ${s.covenant}.`),
             },
-            { label: "A unit", value: inr(o.unitPrice), basis: `${o.units} offered; ${o.available} available. ${o.promoterIs ? `The promoters' ${inr(o.promoter)} is ${o.promoterIs}.` : ""}`.trim() },
+            { label: "A unit", value: inr(o.unitPrice), basis: `${o.units} offered; ${v.lifecycle === "preview" ? "none open to subscribe" : `${o.available} available`}. ${o.promoterIs ? `The promoters' ${inr(o.promoter)} is ${o.promoterIs}.` : ""}`.trim() },
             ...cascade.map((t, i) => ({ label: `${i + 1} ${t.what}`, value: i === cascade.length - 1 ? "Pro rata by units" : "Paid in full first", basis: t.rule })),
           ],
           withheld: [],

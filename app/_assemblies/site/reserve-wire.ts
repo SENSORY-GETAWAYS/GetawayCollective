@@ -83,11 +83,11 @@ export function wireReserve(root: HTMLElement): () => void {
     row("Reference", reference);
     panel.append(dl);
     panel.append(el("p", "rsv-st-p", back
-      ? "It went back in full to the account it was paid from, and the units it held are offered again. You hold nothing here. You can reserve again below if you wish."
+      ? "It went back in full to the account it was paid from, and the units it held are offered again. You hold nothing here. Write to ir@getawaycollective.co if you wish to reserve again."
       : paid
       ? "Investor Relations will write to you about identity checks, the balance and the Vehicle Agreement. The deposit is refundable in full until that agreement is signed. Keep this page's link: it always shows where your hold stands."
       : s?.ok
-        ? "If you have paid, it can take a minute to arrive: reload this page. If nothing was taken, you can reserve again below."
+        ? "If you have paid, write to ir@getawaycollective.co with this reference. Online payment is closed: a deposit is now paid by bank transfer."
         : "Keep the reference and write to ir@getawaycollective.co; Investor Relations can find it from that."));
     panel.hidden = false;
     if (fresh) { panel.scrollIntoView({ block: "center", behavior: "smooth" }); panel.focus({ preventScroll: true }); }

@@ -327,7 +327,7 @@ export const ESTATES: Record<string, SiteEstate> = {
      "Bortle 2 on new-moon weeks. Field glasses on the shelf."
     ]
    ],
-   "note": "Sensory Getaways runs the estate. Partners use it in proportion to what they hold: one night a year for each 1%, from handover."
+   "note": "Sensory Getaways is the operating partner. Partners use it in proportion to what they hold: one night a year for each 1%, from handover."
   },
   "getting": {
    "title": "Two hours <span>north.</span>",
@@ -915,7 +915,7 @@ export const ESTATES: Record<string, SiteEstate> = {
      "Dinner on the veranda, timed to the tide."
     ]
    ],
-   "note": "Sensory Getaways runs the estate. A food partner is being appointed by tender. A ritual is an invitation, never programming.",
+   "note": "Sensory Getaways is the operating partner. A food partner is being appointed by tender. A ritual is an invitation, never programming.",
    "imgs": [
     "confluence/river",
     "confluence/walk",
@@ -1133,7 +1133,7 @@ export const ESTATES: Record<string, SiteEstate> = {
   "heroLabel": "Drawn film: rain over the river-forest, Coorg",
   "eyebrow": "Getaway Collective · Kodagu",
   "credit": "Streamside Creek · twenty studios over a stream",
-  "spec": "{{KEYS}} studios in five clusters along a stream. Open to new partners.",
+  "spec": "{{KEYS}} studios in five clusters along a stream. In private preview, not yet open.",
   "media": {
    "hero": "creek/hero",
    "heroTall": "creek/hero-tall",
@@ -2083,7 +2083,7 @@ export const ESTATES: Record<string, SiteEstate> = {
     "cff/night",
     "cff/light"
    ],
-   "note": "Sensory Getaways runs the estate and sets its operating plan ahead of opening."
+   "note": "Sensory Getaways is the operating partner and sets its operating plan ahead of opening."
   },
   "getting": {
    "title": "West, <span>into Kodagu.</span>",
@@ -2224,7 +2224,7 @@ export const FAQX: Record<string, [string, string, string][]> = {
  "solace": [
   [
    "Can I invest in Solace?",
-   "Funding is complete and the estate is being built. Streamside Creek is open now, and Investor Relations can write to you when the next estate opens.",
+   "Funding is complete and the estate is being built. Investor Relations can write to you when the next estate opens.",
    "GC-19-CT-002 R0 · founder, 23 Oct 2026"
   ],
   [
@@ -2236,7 +2236,7 @@ export const FAQX: Record<string, [string, string, string][]> = {
  "confluence": [
   [
    "Can I still invest?",
-   "Every unit offered is held. Join the waitlist, and you will hear first if a partner offers units after the lock-in. Streamside Creek is open to new partners now.",
+   "Every unit offered is held. Join the waitlist, and you will hear first if a partner offers units after the lock-in. Streamside Creek is in private preview and is not yet open.",
    "GC-19-CT-002 R0 · founder, 23 Oct 2026"
   ],
   [
@@ -2271,7 +2271,7 @@ export const FAQX: Record<string, [string, string, string][]> = {
   ],
   [
    "Who maintains the estate?",
-   "Sensory Getaways, under a Commercial Services Agreement with the LLP. It is measured against agreed service levels and paid from stage 1. Renewal as the buildings age comes from the sinking fund: 2.5% of revenue set aside every year.",
+   "Sensory Getaways, the operating partner, under a Commercial Services Agreement with the LLP. It is measured against agreed service levels and paid from stage 1. Renewal as the buildings age comes from the sinking fund: 2.5% of revenue set aside every year.",
    "GC-19-CT-002 R0 · founder, 23 Oct 2026"
   ],
   [
@@ -2340,7 +2340,7 @@ export const FAQX: Record<string, [string, string, string][]> = {
  "cff": [
   [
    "Can I invest now?",
-   "Funding is complete. Streamside Creek is open now, and Investor Relations can write to you when the next estate opens.",
+   "Funding is complete. Investor Relations can write to you when the next estate opens.",
    "GC-19-CT-002 R0 · founder, 23 Oct 2026"
   ],
   [

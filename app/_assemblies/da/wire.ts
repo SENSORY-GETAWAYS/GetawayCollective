@@ -18,7 +18,7 @@ const setText = (el: ParentNode, name: string, v: string) => { const n = f(el, n
    drawing's own; labels are the platform's words. */
 const N: Record<string, [number, number, string, string]> = {
   gc: [110, 70, "Getaway Collective", "Governs · holds no equity"], llp: [320, 190, "The estate's LLP", "Owns the land and buildings"],
-  sg: [530, 70, "Sensory Getaways", "Operates under contract"], p: [220, 320, "Partners", "Own the LLP"], b: [420, 320, "The bank", "Lends to the LLP"],
+  sg: [530, 70, "Sensory Getaways", "Contracted operating partner"], p: [220, 320, "Partners", "Own the LLP"], b: [420, 320, "The bank", "Lends to the LLP"],
 };
 const E: Record<string, [string, string, string][]> = {
   Governance: [["gc", "llp", "governs"], ["p", "llp", "votes, by equity"]],

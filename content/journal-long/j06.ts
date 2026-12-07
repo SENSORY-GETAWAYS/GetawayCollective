@@ -293,9 +293,8 @@ export const BODY: readonly Block[] = [
     "facility is drawn during the build, and revenue begins when the estate opens. Until then, " +
     "every revenue figure for it is a forecast." },
   { t: "p", x:
-    `The estate record states the facility plainly. It is capped at ${inr(STACK.debt)}, of which ` +
-    `${inr(STACK.draw)} is the planned draw. The difference is a buffer inside the project total, ` +
-    `held in case it is required.` },
+    `The estate record states the facility plainly. It is ${inr(STACK.debt)}, applied for and ` +
+    `not yet sanctioned.` },
   { t: "graphic", g: { kind: "timeline", steps: [
     ["Survey and the CRZ line", "Positions fixed, drawings issued"],
     ["Construction", "The bank facility drawn as the build proceeds"],
@@ -329,7 +328,7 @@ export const BODY: readonly Block[] = [
     ["The place", "Padubidri, between the sea and the Shambhavi", "How visitors will use it"],
     ["The access", "1.5 km to NH-66; about 31 km to the airport", "How often they will come"],
     ["The plan", "Twelve keys, drawn", "The building, as finished"],
-    ["The money", "The facility cap and planned draw", "Revenue, from opening"],
+    ["The money", "The bank facility applied for", "Revenue, from opening"],
   ] }, caption: "Two columns for one estate. Each quarter of the build moves a line from right to left." },
   { t: "p", x:
     "Reading the estate honestly means holding two kinds of fact apart. The land, its two waters, " +

@@ -1,15 +1,19 @@
 /**
  * The holding deposit, asserted.
  *
+ * 7 Dec 2026: card checkout is off; the last group pins that.
+ *
  * Founder ruling, 24 Sep 2026: a flat ₹1,00,000 holds a position in an open
  * offering, paid online through Razorpay. These pin the parts that must not
  * drift: the amount comes from the register and nowhere else, only an open
  * offering can take one, and nothing is recorded on an unsigned claim.
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createHmac } from "node:crypto";
 import { VEHICLES, stanceFor } from "../constants/vehicles";
-import { DepositRequest, checkoutSignatureValid, eligibility, paiseOf, webhookSignatureValid } from "../lib/deposit";
+import { CARD_CHECKOUT_ENABLED, DepositRequest, checkoutSignatureValid, createOrder, eligibility, paiseOf, webhookSignatureValid } from "../lib/deposit";
+import { DEPOSIT as depositPanel } from "../app/_assemblies/site/render";
+import { POST } from "../app/api/deposit/route";
 
 describe("the amount is the register's", () => {
   it("is ₹1,00,000 at every estate", () => {
@@ -71,5 +75,28 @@ describe("nothing is recorded on an unsigned claim", () => {
     const sig = createHmac("sha256", secret).update(raw).digest("hex");
     expect(webhookSignatureValid(raw, sig, secret)).toBe(true);
     expect(webhookSignatureValid(raw + " ", sig, secret)).toBe(false);
+  });
+});
+
+describe("card checkout is off", () => {
+  it("opens no order at Razorpay, even with keys", async () => {
+    const spy = vi.fn();
+    vi.stubGlobal("fetch", spy);
+    expect(CARD_CHECKOUT_ENABLED).toBe(false);
+    expect(await createOrder({ keyId: "k", keySecret: "s" }, { amountPaise: 1, receipt: "r", notes: {} })).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses the request at the server", async () => {
+    const res = await POST(new Request("https://x.invalid/api/deposit", { method: "POST", body: "{}" }));
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("bank-transfer-only");
+  });
+
+  it("offers no payment form on screen", () => {
+    const html = depositPanel({ vehicle: "x", payee: "Y LLP", amount: "A", available: 1, unitPrice: "B" });
+    expect(html).not.toMatch(/<form|<button|<input|Razorpay/i);
+    expect(html).toContain("bank transfer");
   });
 });

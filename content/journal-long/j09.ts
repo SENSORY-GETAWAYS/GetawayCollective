@@ -262,7 +262,7 @@ export const BODY: readonly Block[] = [
     "estate is a single asset in its own limited liability partnership, owned exclusively by its " +
     "partners." },
   { t: "graphic", g: { kind: "compare", head: ["Owning far away", "A partnership in a nearby estate"], rows: [
-      ["Who runs the place", "You, or someone you hire and supervise", "Sensory Getaways, under a contract"],
+      ["Who runs the place", "You, or someone you hire and supervise", "Sensory Getaways, operating partner, under a contract"],
       ["Who decides", "You, or your family by agreement", "Partners, by a vote weighted by holding"],
       ["Your nights", "Any night you can reach it", "One night a year for each 1% held, from handover"],
       ["The empty weeks", "Cost you money", "Are let, and the revenue enters the payment order"],

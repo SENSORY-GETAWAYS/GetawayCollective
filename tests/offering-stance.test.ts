@@ -21,10 +21,10 @@ const coastal = vehicleByKey("slowspace")!;
 const solace = vehicleByKey("solace")!;
 const creek = vehicleByKey("coorgcreek")!;
 
-describe("exactly one vehicle is open", () => {
-  it("is The Creek, and only The Creek", () => {
-    expect(openVehicles().map((v) => v.key)).toEqual(["coorgcreek"]);
-    expect(isOpen(creek)).toBe(true);
+describe("no vehicle is open", () => {
+  it("not even The Creek, paused by the founder on 7 Dec 2026", () => {
+    expect(openVehicles()).toEqual([]);
+    expect(isOpen(creek)).toBe(false);
     expect(isOpen(coastal)).toBe(false);
     expect(isOpen(solace)).toBe(false);
   });
@@ -41,10 +41,9 @@ describe("exactly one vehicle is open", () => {
     }
   });
 
-  it("states The Creek's remaining capacity rather than implying it", () => {
-    const s = stanceFor(creek);
-    expect(s).toEqual({ kind: "open", unitsAvailable: 8 });   // eight of twenty, re-struck 2 Oct 2026
-    expect(creek.lifecycle).toBe("raising");
+  it("holds The Creek in private preview with nothing to subscribe to", () => {
+    expect(stanceFor(creek).kind).toBe("closed");
+    expect(creek.lifecycle).toBe("preview");
   });
 });
 
@@ -142,12 +141,10 @@ describe("the commit page will not invite a commitment that cannot be made", () 
     expect(body).toContain("Nothing");         // a waitlist place costs nothing
   });
 
-  it("still asks The Creek's reader for the conditions of a real commitment", () => {
+  it("tells The Creek's reader it is not open", () => {
     const d = dossierFor(creek, "commit")!;
-    expect(d.action).toBe("Speak with Investor Relations");
-    expect(d.actionHref).toBeUndefined();   // an open vehicle walks on through diligence
-    expect(d.note).toContain("Nothing on this page creates a commitment");
-    expect(JSON.stringify(d)).toContain("8 of 8 units");
+    expect(d.title).toBe("This vehicle is not open.");
+    expect(JSON.stringify(d)).toContain("not open to subscribe");
   });
 });
 
@@ -160,6 +157,6 @@ describe("the public Coastal page agrees with the register", () => {
 
   it("states the site area the register states", () => {
     expect(SITE.landArea).toBe(coastal.landArea);
-    expect(SITE.landArea).toContain("4.4 acres");
+    expect(SITE.landArea).toContain("29 cents");
   });
 });

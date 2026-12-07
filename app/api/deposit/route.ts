@@ -10,6 +10,9 @@
  * same way /api/dossier records an enquiry, for the reason /api/signal
  * gives: a stranger has no actor, so nothing here is an event yet.
  *
+ * CLOSED SINCE 7 DEC 2026 (CARD_CHECKOUT_ENABLED): every request is refused
+ * before it is read, and nothing is recorded or sent.
+ *
  * When the account is not configured it says so (503 not-configured) and
  * still records the request, so a person who wanted to pay is never lost.
  */
@@ -17,7 +20,7 @@ import { NextResponse } from "next/server";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { dedupeKey, dispatch } from "@/lib/notices/outbox";
 import { recordContact, depositRows } from "@/lib/events/store";
-import { DepositRequest, createOrder, eligibility, razorpayKeys } from "@/lib/deposit";
+import { CARD_CHECKOUT_ENABLED, DepositRequest, createOrder, eligibility, razorpayKeys } from "@/lib/deposit";
 import { heldUnits, holdsFrom } from "@/lib/holds";
 import { stanceFor, depositPayeeLine } from "@/constants/vehicles";
 import { publicName } from "@/app/_assemblies/site/registry";
@@ -26,6 +29,12 @@ export async function POST(req: Request) {
   const rl = await rateLimit(clientKey(req));
   if (!rl.ok) {
     return NextResponse.json({ ok: false, error: "rate-limited" }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });
+  }
+  if (!CARD_CHECKOUT_ENABLED) {
+    return NextResponse.json(
+      { ok: false, error: "bank-transfer-only", detail: "online payment is closed. A holding deposit is paid by bank transfer: write to ir@getawaycollective.co" },
+      { status: 403 },
+    );
   }
   const parsed = DepositRequest.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });

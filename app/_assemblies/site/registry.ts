@@ -54,7 +54,7 @@ export const loanLine = (v: Vehicle): string => {
   const s = v.stack;
   return rupees(s.facility) + (s.facilityLimit ? ` of a ${rupees(s.facilityLimit)} limit` : "") +
     (s.plannedDraw && s.plannedDraw < s.facility ? `, of which ${rupees(s.plannedDraw)} is the planned draw and ${rupees(s.facility - s.plannedDraw)} a buffer` : "") +
-    (s.facilityStatus === "applied-for" ? " · applied for, not sanctioned" : "");
+    (s.facilityStatus === "applied-for" ? " · Applied for — not yet sanctioned" : "");
 };
 const loanRow = (v: Vehicle, p: Prov): readonly [string, string, number?, Prov?] =>
   [v.stack.facilityStatus === "applied-for" ? "Bank loan" : "Bank facility", loanLine(v), undefined, p];
@@ -155,11 +155,13 @@ export function read(v: Vehicle): Reading {
   const promoterUnits = o.unitPrice > 0n ? Number(o.promoter / o.unitPrice) : 0;
   const full = o.available <= 0 && o.subscribed > 0;
   const complete = fundingComplete(v.slug);
-  const status = complete ? "FUNDING COMPLETE" : full ? "FULLY SUBSCRIBED" : v.lifecycle === "raising" ? "RAISING" : v.lifecycle === "forming" ? "PIPELINE" : v.lifecycle.toUpperCase();
+  const status = complete ? "FUNDING COMPLETE" : full ? "FULLY SUBSCRIBED" : v.lifecycle === "raising" ? "RAISING" : v.lifecycle === "forming" ? "PIPELINE" : v.lifecycle === "preview" ? "PRIVATE PREVIEW" : v.lifecycle.toUpperCase();
   const price: readonly [string, string] = complete
     ? ["Funding complete", BUILD_LABEL[v.buildStage].toLowerCase()]
     : v.lifecycle === "forming"
     ? ["In the pipeline", "not yet open for subscription"]
+    : v.lifecycle === "preview"
+    ? ["Private preview", "in preparation · not open to subscribe"]
     : !ok
     ? ["Offering not yet published", "its figures are still being confirmed"]
     : full
@@ -170,10 +172,10 @@ export function read(v: Vehicle): Reading {
   const offer = complete
     ? "Funding for this estate is complete."
     : ok
-    ? `${o.units} units are offered to partners at ${rupees(o.unitPrice)} each, ${rupees(o.offered)} in all; ` +
-      `the sponsor holds ${rupees(o.promoter)} of the ${rupees(o.totalEquity)} equity${o.promoterIs ? `, as ${o.promoterIs}` : ""}. ` +
-      `${o.available ? `${o.available} remain available.` : "All are subscribed."}` +
-      (o.deposit !== null ? ` A position is held online with a ${rupeesFull(o.deposit)} deposit, refundable in full until the Vehicle Agreement is signed.` : "") +
+    ? `${o.units} units are offered to partners at ${rupees(o.unitPrice)} each, ${rupees(o.offered)} in all${o.promoterPrivate ? ". " : "; "}` +
+      (o.promoterPrivate ? "" : `the sponsor holds ${rupees(o.promoter)} of the ${rupees(o.totalEquity)} equity${o.promoterIs ? `, as ${o.promoterIs}` : ""}. `) +
+      (v.lifecycle === "preview" ? "It is in private preview and not open to subscribe." : o.available ? `${o.available} remain available.` : "All are subscribed.") +
+      (o.deposit !== null && v.lifecycle !== "preview" ? ` A position is held with a ${rupeesFull(o.deposit)} deposit paid by bank transfer into escrow, refundable in full until the Vehicle Agreement is signed.` : "") +
       (locked ? ` Units are then locked in for ${o.lockIn}.` : " The transfer terms are not yet set; the LLP agreement will state them.") +
       " The offering letter governs every figure."
     : "The offering is not yet published: its figures are still being confirmed, and none is estimated in the meantime.";
@@ -197,7 +199,7 @@ export function read(v: Vehicle): Reading {
   } else if (ok) {
     details.push(
       ["Units offered", `${o.units} at ${rupees(o.unitPrice)} · ${o.subscribed} subscribed`, undefined, P.intake],
-      ["Equity", `${rupees(o.totalEquity)} · sponsor ${rupees(o.promoter)}${o.promoterIs ? ", land in kind" : ""}`, undefined, P.intake],
+      ["Equity", o.promoterPrivate ? rupees(o.totalEquity) : `${rupees(o.totalEquity)} · sponsor ${rupees(o.promoter)}${o.promoterIs ? ", land in kind" : ""}`, undefined, P.intake],
       loanRow(v, P.intake),
       ["Project cost", rupees(v.stack.projectTotal), undefined, P.intake],
       ["Lock-in", o.lockIn, undefined, P.intake],
@@ -207,17 +209,18 @@ export function read(v: Vehicle): Reading {
   }
   const availability = complete ? "Funding complete"
     : v.lifecycle === "forming" ? "Not yet offered"
+    : v.lifecycle === "preview" ? "Private preview"
     : full ? "Fully subscribed"
     : ok && o.available > 0 ? `${o.available} units offered`
     : "Offering not yet published";
-  const delivery = v.lifecycle === "forming" ? "Pipeline" : v.lifecycle === "live" ? "Operating" : BUILD_LABEL[v.buildStage];
+  const delivery = v.lifecycle === "forming" ? "Pipeline" : v.lifecycle === "preview" ? "In preparation" : v.lifecycle === "live" ? "Operating" : BUILD_LABEL[v.buildStage];
   /* The brief's table: raising → the offering; subscribed with a waitlist →
      the waitlist; in delivery with nothing open → its progress; pipeline →
      the concept. */
   /* 15 Oct 2026 (audit, section 3): one label per state, the same on every
      surface. An open offer is reviewed before anything is paid (GC-07). */
   const action: readonly [string, string] = complete ? ["View progress", `/collection/${v.slug}`]
-    : v.lifecycle === "forming" ? ["Get updates", `/collection/${v.slug}/enquire`]
+    : v.lifecycle === "forming" || v.lifecycle === "preview" ? ["Get updates", `/collection/${v.slug}/enquire`]
     : ok && o.available > 0 && v.lifecycle === "raising" ? ["Review the offering", `/collection/${v.slug}/investment`]
     : full && stance.kind === "waitlist" ? ["Join the waitlist", `/collection/${v.slug}/enquire`]
     : ["View progress", `/collection/${v.slug}`];

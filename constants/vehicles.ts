@@ -60,11 +60,12 @@ export type VehicleKey = "slowspace" | "solace" | "coorgcreek" | "wildwood";
  * not exist gets rounded to the nearest one that does, and both neighbours
  * here are wrong in a way an investor could act on.
  */
-export type VehicleLifecycle = "forming" | "raising" | "funded" | "live" | "dissolved";
+export type VehicleLifecycle = "forming" | "preview" | "raising" | "funded" | "live" | "dissolved";
 
 /** What each lifecycle state may be SAID, in public, in full. */
 export const LIFECYCLE_LABEL: Record<VehicleLifecycle, string> = {
   forming: "Forming",
+  preview: "Private preview · in preparation",
   raising: "Open · raising",
   funded: "Fully subscribed · in construction",
   live: "Operating",
@@ -175,6 +176,8 @@ export interface Offering {
   readonly promoter: bigint;
   /** What the sponsor's stake IS, where it is not cash: land contributed in kind, for one. */
   readonly promoterIs?: string;
+  /** No public surface states the sponsor's holding (founder, 7 Dec 2026). */
+  readonly promoterPrivate?: true;
   /** What is actually offered to partners. promoter + offering = equity. */
   readonly offered: bigint;
   readonly units: number;
@@ -352,6 +355,10 @@ export interface Entitlement {
   readonly begins: string;
 }
 
+/** "100", or "180–210" where a record states a range. */
+export const poolText = (e: Entitlement): string =>
+  e.nightPoolMin === e.nightPoolMax ? `${e.nightPoolMin}` : `${e.nightPoolMin}–${e.nightPoolMax}`;
+
 export interface Governance {
   readonly ordinaryBps: number;
   readonly specialBps: number;
@@ -415,10 +422,8 @@ const SLOWSPACE: Vehicle = {
   assetCode: "PDB-01",
   jurisdiction: "Padubidri, Karnataka",
   coordinates: "13.117416°N · 74.765988°E",
-  /* CONFLICT C-04. The intake said .3 acres and data.ts carried 1.42
-     acres since the dossier. Founder ruling, 15 Oct 2026: the site is
-     4.4 acres, which is what the spatial ledger's land profile states. */
-  landArea: "4.4 acres · dual frontage",
+  /* CONFLICT C-04. Founder, 7 Dec 2026: the site is 29 cents (0.29 acre). */
+  landArea: "0.29 acre (29 cents) · dual frontage",
   keys: 12,
   /* 15 Oct 2026 (audit GC-03): the approvals are not obtained and the CRZ line
      is not drawn, so nothing is built; it is pre-construction. */
@@ -432,16 +437,14 @@ const SLOWSPACE: Vehicle = {
   stack: {
     land: 30000000_0000n,
     formation: 10000000_0000n,
-    /* Founder, 4 Oct 2026: the facility is capped at ₹6.00 Cr, of which
-       ₹5.50 Cr is the planned draw and ₹0.50 Cr a buffer in case it is
-       required. With the ₹4.00 Cr equity that is a ₹10.00 Cr project.
-       This supersedes the intake's ₹5.50 Cr and ₹9.50 Cr. */
-    facility: 60000000_0000n,
+    /* Founder, 7 Dec 2026: the facility is ₹5.50 Cr, all of it planned.
+       With the ₹4.00 Cr equity that is a ₹9.50 Cr project. */
+    facility: 55000000_0000n,
     plannedDraw: 55000000_0000n,
     /* Founder, 6 Oct 2026: the bank's sanction is still pending. */
     facilityStatus: "applied-for",
     equityLayer: 40000000_0000n,
-    projectTotal: 100000000_0000n,
+    projectTotal: 95000000_0000n,
     moratorium: "Interest-only during months 1–18",
     covenant: "DSCR 1.50x minimum",
   },
@@ -449,6 +452,7 @@ const SLOWSPACE: Vehicle = {
   offering: {
     totalEquity: 40000000_0000n,
     promoter: 16000000_0000n,
+    promoterPrivate: true,
     offered: 24000000_0000n,
     units: 6,
     unitPrice: 4000000_0000n,
@@ -474,15 +478,16 @@ const SLOWSPACE: Vehicle = {
 
   /* No nominal/premium split is stated for this vehicle. */
   llpCapital: null,
+  /* Founder, 7 Dec 2026: one night per 1% of investment. */
   entitlement: {
-    nightPoolMin: 180, nightPoolMax: 210, reservedDays: 0,
+    nightPoolMin: 100, nightPoolMax: 100, reservedDays: 0,
     begins: "Handover, Jan 2028",
   },
   governance: {
     ordinaryBps: 5001, specialBps: 7600, quorumBps: 6000,
-    reservedMatters: "Disposing of the land, or borrowing beyond ₹6.0 Cr",
+    reservedMatters: "Disposing of the land, or borrowing beyond ₹5.5 Cr",
     transferRule: "Internal register first; external buyer needs consent",
-    designatedPartners: "Getaway Collective (GP)",
+    designatedPartners: "Nikhil Deshpande and Shirisha Avanchi",
   },
 };
 
@@ -629,7 +634,8 @@ const COORGCREEK: Vehicle = {
   agreementDated: null,
   registeredOffice: null,
   registrar: "RoC Bangalore",
-  lifecycle: "raising",
+  /* Founder, 7 Dec 2026: paused until the lock-in and operator fee are ruled. */
+  lifecycle: "preview",
   audited: false,
 
   propertyName: "Coorg Coffee Creek",
@@ -1069,21 +1075,21 @@ export const CONFLICTS: readonly Conflict[] = [
   },
   {
     id: "C-04", vehicle: "slowspace", severity: "advisory",
-    what: "Site area disagrees with the figure the platform has been showing. — SETTLED 20 Sep 2026",
+    what: "Site area disagrees with the figure the platform has been showing. — SETTLED 20 Sep 2026; re-ruled 7 Dec 2026 at 0.29 acre",
     sides: [
       "Intake sheet 2: .3 acres · dual frontage",
       "Spatial ledger, genesis registry (16:20): Confluence 0.3",
-      "Spatial ledger, land profile: Confluence site 4.4 acres, buildable 2.3 acres",
+      "Spatial ledger, land profile: a larger site figure, since superseded",
       "app/_assemblies/data.ts, from the site dossier: 1.42 acres",
     ],
     why:
-      "The 16:20 ledger changed its registry row for Confluence from 4.4 acres to 0.3 and left its " +
-      "own land-and-development profile at 4.4. Two of the four sources now say 0.3, which makes " +
+      "The 16:20 ledger changed its registry row for Confluence to 0.3 and left its own " +
+      "land-and-development profile unchanged. Two of the four sources now say 0.3, which makes " +
       "that the likeliest figure and makes the ledger internally inconsistent. Still blocking, and " +
       "for the same reason as before: this is the vehicle with five of six units already " +
       "subscribed, and somebody has been shown one of these numbers.",
     settledBy:
-      "Settled 20 Sep 2026 at 0.3 acres, dual frontage, as the intake and the genesis registry both stated. Founder ruling, 15 Oct 2026: the site is 4.4 acres, as the ledger's land profile states; the intake sheet and the genesis registry row are the two that need correcting.",
+      "Settled 20 Sep 2026 at 0.3 acres, dual frontage, as the intake and the genesis registry both stated. A ruling of 15 Oct 2026 for the larger figure was withdrawn: on 7 Dec 2026 the founder ruled 29 cents.",
   },
   {
     id: "C-05", vehicle: "solace", severity: "advisory",
@@ -1102,7 +1108,7 @@ export const CONFLICTS: readonly Conflict[] = [
     id: "C-06", vehicle: "slowspace", severity: "advisory",
     what: "The unit structure disagrees with the modelled canon. — SETTLED 20 Sep 2026",
     sides: [
-      "Intake sheet 4: 6 units at ₹40,00,000, 5 subscribed, 1 available, plus a ₹1.6 Cr promoter stake",
+      "Intake sheet 4: 6 units at ₹40,00,000, 5 subscribed, 1 available",
       "app/_assemblies/slowspace.ts: 20 units at ₹20,00,000, 11 subscribed, 45% remaining, no promoter",
     ],
     why:
@@ -1309,6 +1315,10 @@ export function stanceFor(v: Vehicle): OfferingStance {
 
   if (v.lifecycle === "funded" || v.lifecycle === "live") {
     return { kind: "waitlist", because: "The raise for this vehicle has closed." };
+  }
+
+  if (v.lifecycle === "preview") {
+    return { kind: "closed", because: "In private preview and being prepared. It is not open to subscribe." };
   }
 
   if (v.lifecycle === "forming") {

@@ -120,14 +120,15 @@ function units(o: { vehicle?: string }) {
   const v = byKey(o.vehicle) ?? shown()[0];
   if (!v || !publishable(v).ok) return shell("units", '<p class="da-none">The units are not yet published for this vehicle.</p>');
   const of = v.offering, total = of.unitPrice > 0n ? Number(of.totalEquity / of.unitPrice) : of.units;
-  const sp = of.unitPrice > 0n ? Number(of.promoter / of.unitPrice) : 0, cells: string[] = [];
-  for (let i = 0; i < total; i++) cells.push(i < sp ? "t0" : i < sp + of.subscribed ? "ink" : "t6");
+  const sp = !of.promoterPrivate && of.unitPrice > 0n ? Number(of.promoter / of.unitPrice) : 0, cells: string[] = [];
+  /* A private sponsor holding is not drawn: only the offered units are. */
+  for (let i = 0; i < (of.promoterPrivate ? of.units : total); i++) cells.push(i < sp ? "t0" : i < sp + of.subscribed ? "ink" : "t6");
   const held = of.units ? Math.round((of.subscribed / of.units) * 100) : 0;
   return shell("units",
-    `<div class="da-top"><div><span class="da-lbl">Offered units held</span><div class="da-big">${held}%</div></div><span class="da-tag ${of.available ? "hot" : "ok"}">${of.available ? `${of.available} available` : "Fully subscribed"}</span></div>` +
+    `<div class="da-top"><div><span class="da-lbl">Offered units held</span><div class="da-big">${held}%</div></div><span class="da-tag ${of.available ? "hot" : "ok"}">${v.lifecycle === "preview" ? "Not yet open" : of.available ? `${of.available} available` : "Fully subscribed"}</span></div>` +
     `<div class="da-ub">${cells.map((c) => `<i class="${c}"></i>`).join("")}</div>` +
-    `<div class="da-leg da-leg-row"><span><i class="t0"></i>Sponsor · ${sp}</span><span><i class="ink"></i>Subscribed · ${of.subscribed}</span><span><i class="t6"></i>Available · ${of.available}</span></div>` +
-    `<p class="da-note">${of.units} offered at ${rupees(of.unitPrice)} each · the sponsor holds ${rupees(of.promoter)} of ${rupees(of.totalEquity)}.</p>`);
+    `<div class="da-leg da-leg-row">${of.promoterPrivate ? "" : `<span><i class="t0"></i>Sponsor · ${sp}</span>`}<span><i class="ink"></i>Subscribed · ${of.subscribed}</span><span><i class="t6"></i>${v.lifecycle === "preview" ? "Not open" : "Available"} · ${of.available}</span></div>` +
+    `<p class="da-note">${of.units} offered at ${rupees(of.unitPrice)} each${of.promoterPrivate ? "" : ` · the sponsor holds ${rupees(of.promoter)} of ${rupees(of.totalEquity)}`}.</p>`);
 }
 
 // ── units in; capital, share, vote and nights out ──
